@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users{% endblock %}
+{% block page_title %}Manage Users{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('admin.dashboard') }}">Admin</a> › Users{% endblock %}
+{% block topbar_actions %}
+<a href="{{ url_for('admin.create_user') }}" class="btn btn-accent"> Create User</a>
+{% endblock %}
+{% block content %}
+<div class="card">
+<div class="card-header">
+<h3> All Users ({{ users|length }})</h3>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Username</th>
+<th>Email</th>
+<th>Designation</th>
+<th>Role</th>
+<th>Status</th>
+<th>Joined</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for u in users %}
+<tr>
+<td>
+<div class="flex items-center gap-2">
+<div class="user-avatar" style="width:30px;height:30px;font-size:0.75rem">{{ u.full_name[0]|upper }}</div>
+<span class="font-bold">{{ u.full_name }}</span>
+</div>
+</td>
+<td>@{{ u.username }}</td>
+<td style="color:var(--text-muted)">{{ u.email }}</td>
+<td style="color:var(--text-muted)">{{ u.designation or '—' }}</td>
+<td>
+<span class="badge {% if u.role=='admin' %}badge-twacha{% elif u.role=='teacher' %}badge-ghrana{% else %}badge-karna{% endif %}">
+{{ u.role }}
+</span>
+</td>
+<td>
+<span class="badge {% if u.is_active %}badge-complete{% else %}badge-draft{% endif %}">
+{{ 'Active' if u.is_active else 'Inactive' }}
+</span>
+</td>
+<td style="color:var(--text-muted);font-size:0.8rem">{{ u.created_at.strftime('%d %b %Y') }}</td>
+<td>
+<a href="{{ url_for('admin.edit_user', user_id=u.id) }}" class="btn btn-ghost btn-sm">Edit</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+{% set is_edit = assessment is not none %}
+{% set a = assessment %}
+{% block title %}Karna Indriya Pariksha{% endblock %}
+{% block page_title %} Karna Indriya Pariksha{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › Karna Assessment{% endblock %}
+{% block topbar_actions %}
+{% if is_edit and assessment.status == 'complete' %}
+<a href="{{ url_for('reports.assessment_report', atype='karna', aid=assessment.id) }}" class="btn btn-accent btn-sm"> View Report</a>
+{% endif %}
+{% endblock %}
+{% block content %}
+<form method="POST" id="assessmentForm"
+action="{% if is_edit %}{{ url_for('assessments.karna_edit', aid=a.id) }}{% else %}{{ url_for('assessments.karna_new') }}{% endif %}">
+{% include 'assessments/_personal_details.html' %}
+{# ── Section 2: Medical History ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 2. Medical &amp; Surgical History Related to Karna</h3></div>
+<div class="form-section-body">
+<div style="display:grid;gap:10px">
+{% for fname, flabel in [
+('ear_pain','Ear Pain (Otalgia)'),
+('ear_discharge','Ear Discharge (Otorrhoea)'),
+('hearing_difficulty','Hearing Difficulty / Loss'),
+('tinnitus','Tinnitus (Ringing in Ears)'),
+('vertigo','Vertigo / Giddiness'),
+('prev_ear_infection','Previous Ear Infection'),
+('prev_ear_surgery','Previous Ear Surgery'),
+('hearing_aid','Hearing Aid Use'),
+] %}
+<div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
+<span style="font-size:0.88rem;min-width:280px">{{ flabel }}</span>
+<div class="check-group">
+{% for v in ['Yes','No'] %}
+<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}"
+{% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+<div class="form-group mt-2">
+<label class="form-label">If Surgery, Type</label>
+<input class="form-control" name="surgery_type" value="{{ a.surgery_type if a else '' }}" placeholder="Type of surgery…">
+</div>
+<div class="form-group">
+<label class="form-label">Any Other Relevant Medical History</label>
+<textarea class="form-control" name="other_history" rows="2" placeholder="Additional history…">{{ a.other_history if a else '' }}</textarea>
+</div>
+</div>
+</div>
+</div>
+{# ── Section 3: Prakriti & Lifestyle ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 3. Prakriti &amp; Lifestyle Assessment</h3></div>
+<div class="form-section-body">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Prakriti</label>
+<div class="check-group">{% for v in ['Vata','Pitta','Kapha','Mixed'] %}<label class="check-item"><input type="radio" name="prakriti" value="{{ v }}" {% if a and a.prakriti==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Occupation</label>
+<input class="form-control" name="occupation" value="{{ a.occupation if a else '' }}" placeholder="Occupation…">
+</div>
+{% for fname, flabel in [('earphone_use','Earphone/Headphone Use'),('loud_noise_exposure','Loud Noise Exposure'),('swimming_habit','Swimming Habit'),('smoking','Smoking/Tobacco Use')] %}
+<div class="form-group">
+<label class="form-label">{{ flabel }}</label>
+<div class="check-group">{% for v in ['Yes','No'] %}<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}" {% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+{% endfor %}
+<div class="form-group">
+<label class="form-label">Earphone Duration (hrs/day)</label>
+<input class="form-control" name="earphone_duration" value="{{ a.earphone_duration if a else '' }}" placeholder="Hours per day…">
+</div>
+<div class="form-group">
+<label class="form-label">Ear Cleaning Habit</label>
+<input class="form-control" name="ear_cleaning_habit" value="{{ a.ear_cleaning_habit if a else '' }}" placeholder="Bud/Matchstick/Cloth/None…">
+</div>
+<div class="form-group">
+<label class="form-label">Diet</label>
+<div class="check-group">{% for v in ['Satvika','Mixed','Junk food'] %}<label class="check-item"><input type="radio" name="diet" value="{{ v }}" {% if a and a.diet==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Water Intake</label>
+<input class="form-control" name="water_intake" value="{{ a.water_intake if a else '' }}" placeholder="Litres/day…">
+</div>
+</div>
+</div>
+</div>
+{# ── Section 4: Karna Examination ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 4. Karna Indriya Examination</h3></div>
+<div class="form-section-body">
+<h4 style="color:var(--primary);margin-bottom:12px">A. External Ear (Pinna)</h4>
+<div class="form-group" style="margin-bottom:12px">
+<label class="form-label">Shape &amp; Size</label>
+<input class="form-control" name="pinna_shape_size" value="{{ a.pinna_shape_size if a else '' }}" placeholder="Describe shape and size…">
+</div>
+<div class="form-grid" style="margin-bottom:12px">
+{% for fname, flabel in [('pinna_swelling','Swelling'),('pinna_redness','Redness'),('pinna_tenderness','Tenderness'),('pinna_discharge','Discharge')] %}
+<div class="form-group">
+<label class="form-label">{{ flabel }}</label>
+<div class="check-group">{% for v in ['Present','Absent'] %}<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}" {% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+{% endfor %}
+<div class="form-group">
+<label class="form-label">Other Abnormality</label>
+<input class="form-control" name="pinna_other" value="{{ a.pinna_other if a else '' }}" placeholder="Describe…">
+</div>
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:12px">B. Ear Canal</h4>
+<div class="form-grid" style="margin-bottom:12px">
+<div class="form-group">
+<label class="form-label">Appearance</label>
+<div class="check-group">{% for v in ['Normal','Congested','Swollen'] %}<label class="check-item"><input type="radio" name="canal_appearance" value="{{ v }}" {% if a and a.canal_appearance==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Discharge</label>
+<div class="check-group">{% for v in ['Present','Absent'] %}<label class="check-item"><input type="radio" name="canal_discharge" value="{{ v }}" {% if a and a.canal_discharge==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Other Abnormality</label>
+<input class="form-control" name="canal_other" value="{{ a.canal_other if a else '' }}" placeholder="Describe…">
+</div>
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:12px">C. Cerumen (Wax)</h4>
+<div class="form-grid" style="margin-bottom:12px">
+<div class="form-group">
+<label class="form-label">Cerumen</label>
+<div class="check-group">{% for v in ['Normal','Excess','Impacted','Absent'] %}<label class="check-item"><input type="radio" name="cerumen" value="{{ v }}" {% if a and a.cerumen==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Foreign Body</label>
+<div class="check-group">{% for v in ['Present','Absent'] %}<label class="check-item"><input type="radio" name="foreign_body" value="{{ v }}" {% if a and a.foreign_body==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:12px">D. Tuning Fork Tests (512 Hz)</h4>
+<div style="background:var(--surface-2);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px">
+<p style="font-weight:600;font-size:0.88rem;margin-bottom:10px">RINNE TEST</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+{% for side in ['Right','Left'] %}
+{% set prefix = 'rinne_' + side.lower() %}
+<div>
+<p style="font-size:0.82rem;font-weight:600;color:var(--primary);margin-bottom:8px">{{ side }} Ear</p>
+<div class="form-group" style="margin-bottom:8px">
+<label class="form-label">AC</label>
+<input class="form-control" name="{{ prefix }}_ac" value="{{ a[prefix+'_ac'] if a else '' }}" placeholder="AC value…">
+</div>
+<div class="form-group" style="margin-bottom:8px">
+<label class="form-label">BC</label>
+<input class="form-control" name="{{ prefix }}_bc" value="{{ a[prefix+'_bc'] if a else '' }}" placeholder="BC value…">
+</div>
+<div class="form-group">
+<label class="form-label">Result</label>
+<div class="check-group">{% for v in ['Positive','Negative'] %}<label class="check-item"><input type="radio" name="{{ prefix }}_result" value="{{ v }}" {% if a and a[prefix+'_result']==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+<div style="background:var(--surface-2);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px">
+<p style="font-weight:600;font-size:0.88rem;margin-bottom:10px">WEBER TEST</p>
+<div class="check-group">
+{% for v in ['Midline','Lateralized Right','Lateralized Left'] %}
+<label class="check-item"><input type="radio" name="weber_result" value="{{ v }}" {% if a and a.weber_result==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:10px">E. Interpretation</h4>
+<div class="check-group">
+{% for v in ['Normal Hearing','Conductive Hearing Loss Suspected','Sensorineural Hearing Loss Suspected'] %}
+<label class="check-item"><input type="radio" name="interpretation" value="{{ v }}" {% if a and a.interpretation==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+</div>
+{# ── Section 5: Karna Prakriti ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 5. Karna Prakriti Assessment</h3></div>
+<div class="form-section-body">
+<div class="form-grid">
+<div class="form-group"><label class="form-label">Size</label><div class="check-group">{% for v in ['Small','Medium','Large'] %}<label class="check-item"><input type="radio" name="ear_size" value="{{ v }}" {% if a and a.ear_size==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
+<div class="form-group"><label class="form-label">Structure</label><div class="check-group">{% for v in ['Thin/Irregular','Moderate','Thick/Well developed'] %}<label class="check-item"><input type="radio" name="ear_structure" value="{{ v }}" {% if a and a.ear_structure==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
+<div class="form-group"><label class="form-label">Skin</label><div class="check-group">{% for v in ['Dry','Normal','Oily'] %}<label class="check-item"><input type="radio" name="ear_skin" value="{{ v }}" {% if a and a.ear_skin==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
+<div class="form-group"><label class="form-label">Colour</label><div class="check-group">{% for v in ['Pale','Reddish','Normal'] %}<label class="check-item"><input type="radio" name="ear_colour" value="{{ v }}" {% if a and a.ear_colour==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
+<div class="form-group"><label class="form-label">Lobe (Karna-pali)</label><div class="check-group">{% for v in ['Attached','Free','Thick','Thin'] %}<label class="check-item"><input type="radio" name="lobe_type" value="{{ v }}" {% if a and a.lobe_type==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
+<div class="form-group"><label class="form-label">Dominant Dosha</label><div class="check-group">{% for v in ['Vata','Pitta','Kapha','Mixed'] %}<label class="check-item"><input type="radio" name="dominant_dosha_karna" value="{{ v }}" {% if a and a.dominant_dosha_karna==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
+</div>
+</div>
+</div>
+{# ── Section 6: Ayurvedic & Final ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 6. Ayurvedic &amp; Final Assessment</h3></div>
+<div class="form-section-body">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Dosha Involvement</label>
+<div class="check-group">{% set dv=(a.dosha_involvement or '') if a else ''%}{% for v in ['Vata','Pitta','Kapha'] %}<label class="check-item"><input type="checkbox" name="dosha_involvement" value="{{ v }}" {% if v in dv %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group" style="grid-column:1/-1">
+<label class="form-label">Possible Karna Vikara</label>
+<textarea class="form-control" name="possible_karna_vikara" rows="2" placeholder="Possible ear conditions…">{{ a.possible_karna_vikara if a else '' }}</textarea>
+</div>
+<div class="form-group">
+<label class="form-label">Final Assessment</label>
+<div class="check-group">{% for v in ['Normal Karna Indriya','Abnormal Findings','Referred'] %}<label class="check-item"><input type="radio" name="final_assessment" value="{{ v }}" {% if a and a.final_assessment==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">If Referred, Reason</label>
+<input class="form-control" name="referral_reason" value="{{ a.referral_reason if a else '' }}" placeholder="Referral reason…">
+</div>
+</div>
+</div>
+</div>
+{# ── Section 7: Advice ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 7. Advice Given</h3></div>
+<div class="form-section-body">
+<div style="display:grid;gap:10px">
+{% for fname, flabel in [
+('advice_noise','Avoid loud noise and prolonged earphone use'),
+('advice_no_objects','Do not insert any objects into the ear'),
+('advice_ear_hygiene','Maintain ear hygiene'),
+('advice_no_self_medicate','Avoid self medication / ear drops without advice'),
+('advice_dinacharya','Follow Dinacharya for Indriya Arogya'),
+('advice_yoga','Yoga / Pranayama / Meditation'),
+('advice_ent','ENT consultation if required'),
+] %}
+<label class="check-item" style="border-radius:8px;justify-content:flex-start;padding:8px 14px">
+<input type="checkbox" name="{{ fname }}" {% if a and a[fname] %}checked{% endif %}> &nbsp;{{ flabel }}
+</label>
+{% endfor %}
+<div class="form-group mt-2">
+<label class="form-label">Other Advice</label>
+<input class="form-control" name="advice_other" value="{{ a.advice_other if a else '' }}" placeholder="Additional advice…">
+</div>
+</div>
+</div>
+</div>
+{% include 'assessments/_examiner_details.html' %}
+<div class="form-action-bar">
+<div class="autosave-status" id="autosaveStatus">{% if is_edit %}Last saved {{ a.updated_at.strftime('%H:%M') }}{% else %}Unsaved{% endif %}</div>
+<div class="flex gap-3">
+<a href="{{ url_for('assessments.dashboard') }}" class="btn btn-ghost">Cancel</a>
+<button type="submit" name="action" value="draft" class="btn btn-outline"> Save Draft</button>
+<button type="submit" name="action" value="complete" class="btn btn-primary btn-lg"> Complete &amp; Generate Report</button>
+</div>
+</div>
+</form>
+{% endblock %}
+{% block scripts %}{% if is_edit %}<script>window.ASSESSMENT_ID={{ a.id }};window.ASSESSMENT_TYPE='karna';</script>{% endif %}{% endblock %}

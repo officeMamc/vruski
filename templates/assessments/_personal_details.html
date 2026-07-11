@@ -1,0 +1,52 @@
+{# _personal_details.html — shared partial for all assessment forms #}
+<div class="form-section">
+<div class="form-section-header">
+<h3> 1. Personal Details</h3>
+</div>
+<div class="form-section-body">
+<input type="hidden" name="phone" id="phoneField"
+value="{{ phone or (patient.phone if patient else '') }}">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Full Name *</label>
+<input class="form-control" type="text" name="patient_name" id="patientName"
+value="{{ patient.name if patient else '' }}" required placeholder="Patient's full name">
+</div>
+<div class="form-group">
+<label class="form-label">Contact No. (Primary ID)</label>
+<div class="flex gap-2">
+<input class="form-control" type="tel" id="phoneDisplay"
+value="{{ phone or (patient.phone if patient else '') }}"
+placeholder="10-digit phone"
+oninput="document.getElementById('phoneField').value=this.value">
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Age</label>
+<input class="form-control" type="text" name="patient_age"
+value="{{ patient.age if patient else '' }}" placeholder="Age in years">
+</div>
+<div class="form-group">
+<label class="form-label">Sex</label>
+<div class="check-group">
+{% for v in ['Male','Female','Other'] %}
+<label class="check-item">
+<input type="radio" name="patient_sex" value="{{ v }}"
+{% if patient and patient.sex==v %}checked{% endif %}>{{ v }}
+</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Village / Area</label>
+<input class="form-control" type="text" name="patient_village"
+value="{{ patient.village if patient else '' }}" placeholder="Village or locality">
+</div>
+<div class="form-group">
+<label class="form-label">Assessment Date</label>
+<input class="form-control" type="date" name="assessment_date"
+value="{{ assessment.assessment_date if assessment else '' }}">
+</div>
+</div>
+</div>
+</div>

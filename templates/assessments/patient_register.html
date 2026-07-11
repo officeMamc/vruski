@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Register Patient{% endblock %}
+{% block page_title %}Register New Patient{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › Register Patient{% endblock %}
+{% block content %}
+<div style="max-width:600px;margin:0 auto">
+<!-- Header card -->
+<div style="background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:24px;color:#fff;box-shadow:var(--shadow-lg)">
+<div style="font-size:2.5rem;margin-bottom:8px"></div>
+<h2 style="color:#fff;margin-bottom:4px">New Patient Registration</h2>
+<p style="opacity:0.85;font-size:0.9rem">Personal details are entered <strong>once</strong> and shared across all 5 assessments</p>
+<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+{% for _, icon, label, _ in [('netra','','Netra',''),('twacha','','Twacha',''),('ghrana','','Ghrana',''),('karna','','Karna',''),('jihva','','Jihva','')] %}
+<span style="background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:20px;font-size:0.78rem">{{ icon }} {{ label }}</span>
+{% endfor %}
+</div>
+</div>
+<div class="card">
+<div class="card-header"><h3> Patient Details</h3></div>
+<div class="card-body">
+<form method="POST" action="{{ url_for('assessments.patient_register') }}">
+<div style="display:grid;gap:16px">
+<div class="form-group">
+<label class="form-label">Contact Number (Primary ID) *</label>
+<input class="form-control" type="tel" name="phone" value="{{ phone }}"
+required placeholder="10-digit mobile number" maxlength="15"
+style="font-size:1.05rem;font-weight:600">
+<p class="text-sm text-muted mt-1">This will be used to identify the patient across all assessments</p>
+</div>
+<div class="form-group">
+<label class="form-label">Full Name *</label>
+<input class="form-control" type="text" name="name" required placeholder="Patient's full name" autofocus>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="form-group">
+<label class="form-label">Age</label>
+<input class="form-control" type="text" name="age" placeholder="e.g. 35">
+</div>
+<div class="form-group">
+<label class="form-label">Sex</label>
+<div class="check-group" style="margin-top:4px">
+{% for v in ['Male','Female','Other'] %}
+<label class="check-item"><input type="radio" name="sex" value="{{ v }}">{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Village / Area</label>
+<input class="form-control" type="text" name="village" placeholder="Village, locality or area">
+</div>
+</div>
+<hr class="divider">
+<div class="flex gap-3">
+<button type="submit" class="btn btn-primary btn-lg">
+Register &amp; Start Assessments
+</button>
+<a href="{{ url_for('assessments.dashboard') }}" class="btn btn-ghost">Cancel</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+{% endblock %}

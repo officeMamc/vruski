@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Ayurgrama 3.0 | Mahaganapati AMC&H</title>
+<meta name="description" content="Login to Ayurgrama 3.0 Survey Management System">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="auth-page">
+<div class="auth-card">
+<div class="auth-logo">
+<div class="logo-circle"></div>
+<h1>Mahaganapati AMC&H</h1>
+<p>Ayurgrama 3.0 · Indriya Arogya Abhiyana<br>Survey Management System</p>
+</div>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category }}" style="margin-bottom:14px">
+{{ message }}
+</div>
+{% endfor %}
+{% endwith %}
+<form method="POST" action="{{ url_for('auth.login') }}" id="loginForm">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_token is defined else '' }}">
+<div class="form-group mb-4">
+<label class="form-label" for="username">Username</label>
+<input class="form-control" type="text" id="username" name="username"
+placeholder="Enter your username" required autocomplete="username">
+</div>
+<div class="form-group mb-4">
+<label class="form-label" for="password">Password</label>
+<div style="position:relative">
+<input class="form-control" type="password" id="password" name="password"
+placeholder="Enter your password" required autocomplete="current-password"
+style="padding-right:44px">
+<button type="button" id="togglePwd"
+style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text-muted)"
+aria-label="Show/hide password"></button>
+</div>
+</div>
+<label class="check-item" style="margin-bottom:16px;display:inline-flex">
+<input type="checkbox" name="remember"> &nbsp;Remember me
+</label>
+<button type="submit" class="btn btn-primary w-full btn-lg" style="margin-top:4px">
+Sign In
+</button>
+</form>
+<p class="text-center text-sm text-muted" style="margin-top:20px">
+Contact your administrator to create an account
+</p>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
+<p class="text-sm text-muted" style="font-style:italic">
+"स्वस्थ इन्द्रिय — स्वस्थ जीवन"<br>
+<span style="font-size:0.75rem">Early Identification · Timely Guidance · Better Health</span>
+</p>
+</div>
+</div>
+</div>
+<script>
+document.getElementById('togglePwd').addEventListener('click', function() {
+const p = document.getElementById('password');
+p.type = p.type === 'password' ? 'text' : 'password';
+this.textContent = p.type === 'password' ? '' : '';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<div class="report-grid">
+<div class="report-field"><span class="report-field-label">VA Right (Distance)</span><span class="report-field-value">{{ a.va_distance_right or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">VA Left (Distance)</span><span class="report-field-value">{{ a.va_distance_left or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Near Vision Right</span><span class="report-field-value">{{ a.va_near_right or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Near Vision Left</span><span class="report-field-value">{{ a.va_near_left or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Colour Vision</span><span class="report-field-value">{{ a.colour_vision or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Pupillary Reflex</span><span class="report-field-value">{{ a.pupillary_direct or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Ocular Motility</span><span class="report-field-value">{{ a.ocular_motility or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">IOP Right</span><span class="report-field-value">{{ a.iop_right or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">IOP Left</span><span class="report-field-value">{{ a.iop_left or '—' }}</span></div>
+</div>
+{% if a.findings_impression %}
+<div class="report-field" style="margin-top:8px"><span class="report-field-label">Findings &amp; Impression</span><span class="report-field-value">{{ a.findings_impression }}</span></div>
+{% endif %}
+{% if a.advice_given %}
+<div class="report-field" style="margin-top:6px"><span class="report-field-label">Advice</span><span class="report-field-value">{{ a.advice_given }}</span></div>
+{% endif %}

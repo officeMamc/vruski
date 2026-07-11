@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Patient Report — {{ patient.name }}{% endblock %}
+{% block page_title %}Patient Assessment Report{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › Report › {{ patient.phone }}{% endblock %}
+{% block topbar_actions %}
+<button onclick="window.print()" class="btn btn-accent"> Print Report</button>
+<a href="{{ url_for('assessments.patient_detail', phone=patient.phone) }}" class="btn btn-ghost btn-sm no-print">← Back</a>
+{% endblock %}
+{% block content %}
+<div id="printable-report">
+<!-- Report Header -->
+<div class="report-header">
+<div class="report-hospital">Mahaganapati Ayurvedic Medical College and Hospital, Dharwad</div>
+<div class="report-title-big">AYURGRAMA 3.0</div>
+<div class="report-sub">Indriya Arogya Abhiyana — Patient Assessment Report</div>
+<p style="margin-top:10px;font-size:0.82rem;color:var(--text-muted)">Generated on {{ moment().strftime('%d %B %Y') if moment else '' }}</p>
+</div>
+<!-- Patient Details -->
+<div class="report-section">
+<div class="report-section-title"> Patient Details</div>
+<div class="report-section-body">
+<div class="report-grid">
+<div class="report-field"><span class="report-field-label">Full Name</span><span class="report-field-value">{{ patient.name or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Contact No.</span><span class="report-field-value">{{ patient.phone }}</span></div>
+<div class="report-field"><span class="report-field-label">Age</span><span class="report-field-value">{{ patient.age or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Sex</span><span class="report-field-value">{{ patient.sex or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Village / Area</span><span class="report-field-value">{{ patient.village or '—' }}</span></div>
+</div>
+</div>
+</div>
+<!-- Assessment Summary -->
+<div class="report-section">
+<div class="report-section-title"> Assessment Summary</div>
+<div class="report-section-body">
+{% if assessments %}
+<table style="width:100%;border-collapse:collapse;font-size:0.88rem">
+<thead>
+<tr style="background:var(--surface-2)">
+<th style="padding:8px 12px;text-align:left;border-bottom:2px solid var(--border)">Assessment</th>
+<th style="padding:8px 12px;text-align:left;border-bottom:2px solid var(--border)">Date</th>
+<th style="padding:8px 12px;text-align:left;border-bottom:2px solid var(--border)">Final Finding</th>
+<th style="padding:8px 12px;text-align:left;border-bottom:2px solid var(--border)">Examiner</th>
+<th style="padding:8px 12px;text-align:left;border-bottom:2px solid var(--border)">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for a in assessments %}
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:8px 12px">{{ a.type_icon }} {{ a.type_label }}</td>
+<td style="padding:8px 12px;color:var(--text-muted)">{{ a.updated_at.strftime('%d %b %Y') }}</td>
+<td style="padding:8px 12px">
+{% if a.assessment_type == 'netra' %}
+{{ (a.findings_impression or '—')[:60] }}{% if a.findings_impression and a.findings_impression|length > 60 %}…{% endif %}
+{% else %}
+{{ a.final_assessment or '—' }}
+{% endif %}
+</td>
+<td style="padding:8px 12px;color:var(--text-muted)">{{ a.examiner.full_name }}</td>
+<td style="padding:8px 12px"><span class="badge badge-{{ a.status }}">{{ a.status }}</span></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p class="text-muted text-center" style="padding:20px">No completed assessments on record.</p>
+{% endif %}
+</div>
+</div>
+<!-- Individual Assessment Details -->
+{% for a in assessments %}
+{% if a.status == 'complete' %}
+<div class="report-section" style="page-break-inside:avoid">
+<div class="report-section-title">{{ a.type_icon }} {{ a.type_label }} — {{ a.updated_at.strftime('%d %b %Y') }}</div>
+<div class="report-section-body">
+{% include 'reports/_' + a.assessment_type + '_summary.html' %}
+<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:0.8rem;color:var(--text-muted)">
+Examined by: <strong>{{ a.examiner.full_name }}</strong> — {{ a.examiner.designation or 'Mahaganapati AMC&H, Dharwad' }}
+</div>
+</div>
+</div>
+{% endif %}
+{% endfor %}
+<!-- Footer -->
+<div style="text-align:center;padding:20px 0;border-top:2px solid var(--primary);margin-top:30px">
+<p style="font-style:italic;color:var(--primary);font-weight:600">"स्वस्थ इन्द्रिय — स्वस्थ जीवन"</p>
+<p style="font-size:0.78rem;color:var(--text-muted)">Early Identification · Timely Guidance · Better Health</p>
+<p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Mahaganapati Ayurvedic Medical College and Hospital, Dharwad</p>
+</div>
+</div>
+{% endblock %}

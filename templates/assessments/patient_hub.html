@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Assessment Hub — {{ patient.name }}{% endblock %}
+{% block page_title %}Patient Assessment Hub{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › {{ patient.name or patient.phone }}{% endblock %}
+{% block topbar_actions %}
+<a href="{{ url_for('reports.patient_report', phone=patient.phone) }}" class="btn btn-accent btn-sm"> Full Report</a>
+{% endblock %}
+{% block content %}
+{# ── Patient Banner ── #}
+<div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));border-radius:var(--radius-lg);padding:22px 28px;margin-bottom:24px;color:#fff;display:flex;align-items:center;gap:20px;box-shadow:var(--shadow-lg)">
+<div style="width:56px;height:56px;background:rgba(255,255,255,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0"></div>
+<div style="flex:1">
+<div style="font-size:1.3rem;font-weight:800;line-height:1">{{ patient.name or 'Unknown' }}</div>
+<div style="opacity:0.8;font-size:0.88rem;margin-top:4px">
+{{ patient.phone }}
+{% if patient.age %}&nbsp;·&nbsp;{{ patient.age }} yrs{% endif %}
+{% if patient.sex %}&nbsp;·&nbsp;{{ patient.sex }}{% endif %}
+{% if patient.village %}&nbsp;·&nbsp;{{ patient.village }}{% endif %}
+</div>
+</div>
+{% set completed = hub.values() | selectattr('status', 'equalto', 'complete') | list | length %}
+{% set total = hub | length %}
+<div style="text-align:center;background:rgba(255,255,255,0.12);border-radius:12px;padding:12px 20px">
+<div style="font-size:1.8rem;font-weight:800;line-height:1">{{ completed }}/{{ total }}</div>
+<div style="font-size:0.72rem;opacity:0.8;margin-top:2px">Assessments Done</div>
+</div>
+</div>
+{# ── Progress Bar ── #}
+{% set pct = (completed / total * 100) | int %}
+<div style="margin-bottom:24px">
+<div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">
+<span>Overall Progress</span><span>{{ pct }}%</span>
+</div>
+<div style="background:var(--border);border-radius:99px;height:8px;overflow:hidden">
+<div style="background:linear-gradient(90deg,var(--primary),var(--accent));height:100%;width:{{ pct }}%;border-radius:99px;transition:width 0.5s ease"></div>
+</div>
+</div>
+{# ── Assessment Cards ── #}
+<div style="display:grid;gap:14px">
+{% set atype_labels = {
+'netra': ('Netra Pariksha', 'Eye Examination', ''),
+'twacha': ('Twacha Indriya Pariksha', 'Skin Assessment', ''),
+'ghrana': ('Ghrana Indriya Pariksha', 'Nose & Smell Assessment', ''),
+'karna': ('Karna Indriya Pariksha', 'Ear & Hearing Assessment', ''),
+'jihva': ('Jihva Indriya Pariksha', 'Tongue Assessment', ''),
+} %}
+{% for atype, icon, label, sublabel in assessment_order %}
+{% set a = hub[atype] %}
+{% set is_complete = a and a.status == 'complete' %}
+{% set is_draft = a and a.status == 'draft' %}
+<div style="background:var(--surface);border:2px solid {% if is_complete %}#86efac{% elif is_draft %}#fde68a{% else %}var(--border){% endif %};border-radius:var(--radius);padding:18px 22px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow);transition:box-shadow 0.2s">
+{# Icon #}
+<div style="width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;
+background:{% if is_complete %}#dcfce7{% elif is_draft %}#fef3c7{% else %}var(--surface-2){% endif %}">
+{{ icon }}
+</div>
+{# Info #}
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="font-weight:700;font-size:0.95rem">{{ label }}</span>
+{% if is_complete %}
+<span class="badge badge-complete"> Complete</span>
+{% elif is_draft %}
+<span class="badge badge-draft">Draft</span>
+{% else %}
+<span class="badge" style="background:#f0f4f1;color:var(--text-muted)">Not Started</span>
+{% endif %}
+</div>
+<div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">{{ sublabel }}</div>
+{% if a %}
+<div style="font-size:0.75rem;color:var(--text-light);margin-top:3px">
+Last updated: {{ a.updated_at.strftime('%d %b %Y, %H:%M') }} · by {{ a.examiner.full_name }}
+</div>
+{% endif %}
+</div>
+{# Actions #}
+<div style="display:flex;gap:8px;flex-shrink:0">
+{% if is_complete %}
+<a href="{{ url_for('reports.assessment_report', atype=atype, aid=a.id) }}" class="btn btn-ghost btn-sm"> Report</a>
+<a href="{{ url_for('assessments.' + atype + '_edit', aid=a.id) }}" class="btn btn-ghost btn-sm"> Edit</a>
+{% elif is_draft %}
+<a href="{{ url_for('assessments.' + atype + '_edit', aid=a.id) }}" class="btn btn-accent btn-sm">▶ Resume</a>
+{% else %}
+<a href="{{ url_for('assessments.' + atype + '_new') }}?phone={{ patient.phone }}" class="btn btn-primary btn-sm">▶ Start</a>
+{% endif %}
+</div>
+</div>
+{% endfor %}
+</div>
+{# ── All Complete CTA ── #}
+{% if completed == total %}
+<div style="margin-top:24px;background:linear-gradient(135deg,#16a34a,#15803d);border-radius:var(--radius-lg);padding:22px 28px;color:#fff;text-align:center;box-shadow:var(--shadow-lg)">
+<div style="font-size:2rem;margin-bottom:8px"></div>
+<h3 style="color:#fff;margin-bottom:6px">All Assessments Complete!</h3>
+<p style="opacity:0.85;font-size:0.88rem;margin-bottom:16px">Generate the full patient report to view all findings</p>
+<a href="{{ url_for('reports.patient_report', phone=patient.phone) }}" class="btn btn-lg" style="background:#fff;color:#16a34a;border:none">
+Generate Full Patient Report
+</a>
+</div>
+{% endif %}
+{% endblock %}

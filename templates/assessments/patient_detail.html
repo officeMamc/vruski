@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient.name }} — Assessment History{% endblock %}
+{% block page_title %}Patient Assessment History{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › {{ patient.name or patient.phone }}{% endblock %}
+{% block topbar_actions %}
+<a href="{{ url_for('reports.patient_report', phone=patient.phone) }}" class="btn btn-accent"> Full Report</a>
+{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:20px">
+<div class="card-header"><h3> Patient Profile</h3></div>
+<div class="card-body">
+<div class="form-grid">
+<div><span class="form-label">Name</span><p class="font-bold">{{ patient.name or '—' }}</p></div>
+<div><span class="form-label">Phone (Primary ID)</span><p> {{ patient.phone }}</p></div>
+<div><span class="form-label">Age</span><p>{{ patient.age or '—' }}</p></div>
+<div><span class="form-label">Sex</span><p>{{ patient.sex or '—' }}</p></div>
+<div><span class="form-label">Village</span><p>{{ patient.village or '—' }}</p></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<h3> All Assessments ({{ assessments|length }})</h3>
+<div style="display:flex;gap:8px">
+{% for atype, label, icon, url in [
+('twacha','Twacha','', url_for('assessments.twacha_new')),
+('ghrana','Ghrana','', url_for('assessments.ghrana_new')),
+('karna','Karna','', url_for('assessments.karna_new')),
+('netra','Netra','', url_for('assessments.netra_new')),
+] %}
+<a href="{{ url }}?phone={{ patient.phone }}" class="btn btn-ghost btn-sm">{{ icon }} New {{ label }}</a>
+{% endfor %}
+</div>
+</div>
+{% if assessments %}
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Type</th><th>Date</th><th>Status</th><th>Examiner</th><th>Actions</th></tr></thead>
+<tbody>
+{% for a in assessments %}
+<tr>
+<td>
+<span>{{ a.type_icon }} {{ a.type_label }}</span>
+</td>
+<td style="color:var(--text-muted)">{{ a.updated_at.strftime('%d %b %Y, %H:%M') }}</td>
+<td><span class="badge badge-{{ a.status }}">{{ a.status }}</span></td>
+<td style="color:var(--text-muted)">{{ a.examiner.full_name }}</td>
+<td>
+<div class="flex gap-2">
+{% if a.status == 'draft' %}
+<a href="{{ url_for('assessments.' + a.assessment_type + '_edit', aid=a.id) }}" class="btn btn-primary btn-sm">▶ Resume</a>
+{% else %}
+<a href="{{ url_for('assessments.' + a.assessment_type + '_edit', aid=a.id) }}" class="btn btn-ghost btn-sm"> Edit</a>
+<a href="{{ url_for('reports.assessment_report', atype=a.assessment_type, aid=a.id) }}" class="btn btn-outline btn-sm"> Report</a>
+{% endif %}
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+<div class="empty-icon"></div>
+<h3>No assessments yet</h3>
+<p>Use the buttons above to start a new assessment for this patient</p>
+</div>
+{% endif %}
+</div>
+{% endblock %}

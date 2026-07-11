@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block page_title %}Assessment Dashboard{% endblock %}
+{% block breadcrumb %}Ayurgrama 3.0 Survey{% endblock %}
+{% block content %}
+<!-- Phone lookup card -->
+<div class="phone-lookup-card">
+<h2> Find or Register Patient</h2>
+<p>Enter the patient's phone number to start, resume, or view all assessments</p>
+<div class="phone-input-row">
+<input type="tel" id="phoneLookup" class="form-control" placeholder="Enter 10-digit phone number…" maxlength="15">
+<button class="btn btn-accent" id="phoneLookupBtn">Proceed →</button>
+</div>
+<div id="lookupFeedback" style="display:none;margin-top:12px"></div>
+</div>
+<!-- Drafts -->
+<div class="card" style="margin-bottom:20px">
+<div class="card-header">
+<h3> Draft Assessments — Resume Later</h3>
+<span class="badge badge-draft">{{ drafts|length }}</span>
+</div>
+{% if drafts %}
+{% for a in drafts %}
+<div class="draft-item">
+<div class="draft-icon">{{ a.type_icon }}</div>
+<div class="draft-info">
+<div class="draft-patient">{{ a.patient.name or 'Unknown' }} · {{ a.patient.phone }}</div>
+<div class="draft-meta">
+{{ a.type_label }} · Saved {{ a.updated_at.strftime('%d %b %Y, %H:%M') }}
+</div>
+</div>
+<div class="draft-actions">
+<a href="{{ url_for('assessments.patient_hub', phone=a.patient.phone) }}"
+class="btn btn-ghost btn-sm"> Hub</a>
+<a href="{{ url_for('assessments.' + a.assessment_type + '_edit', aid=a.id) }}"
+class="btn btn-primary btn-sm">▶ Resume</a>
+<form method="POST" action="{{ url_for('assessments.delete_assessment', atype=a.assessment_type, aid=a.id) }}"
+onsubmit="return confirm('Delete this draft?')" style="display:inline">
+<button class="btn btn-danger btn-sm"></button>
+</form>
+</div>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty-state">
+<div class="empty-icon"></div>
+<h3>No draft assessments</h3>
+<p>Use the lookup above to find or register a patient</p>
+</div>
+{% endif %}
+</div>
+<!-- Recent patients -->
+<div class="card">
+<div class="card-header">
+<h3> Recently Assessed Patients</h3>
+</div>
+{% if recent_patients %}
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Name</th><th>Phone</th><th>Village</th><th>Actions</th></tr></thead>
+<tbody>
+{% for p in recent_patients %}
+<tr>
+<td class="font-bold">{{ p.name or '—' }}</td>
+<td> {{ p.phone }}</td>
+<td style="color:var(--text-muted)">{{ p.village or '—' }}</td>
+<td>
+<div class="flex gap-2">
+<a href="{{ url_for('assessments.patient_hub', phone=p.phone) }}" class="btn btn-primary btn-sm"> Hub</a>
+<a href="{{ url_for('reports.patient_report', phone=p.phone) }}" class="btn btn-outline btn-sm"> Report</a>
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+<div class="empty-icon"></div>
+<h3>No assessments yet</h3>
+<p>Register a patient using the lookup above</p>
+</div>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const phoneLookup = document.getElementById('phoneLookup');
+const lookupBtn = document.getElementById('phoneLookupBtn');
+const feedback = document.getElementById('lookupFeedback');
+function showFeedback(html, type) {
+feedback.innerHTML = html;
+feedback.style.display = 'block';
+feedback.style.background = type === 'found' ? '#ecfdf5' : '#fef3c7';
+feedback.style.border = type === 'found' ? '1.5px solid #6ee7b7' : '1.5px solid #fde68a';
+feedback.style.color = type === 'found' ? '#065f46' : '#92400e';
+feedback.style.borderRadius = '8px';
+feedback.style.padding = '12px 16px';
+feedback.style.fontSize = '0.88rem';
+}
+lookupBtn.addEventListener('click', () => {
+const phone = phoneLookup.value.trim();
+if (!phone) { phoneLookup.focus(); return; }
+lookupBtn.textContent = '…';
+lookupBtn.disabled = true;
+fetch(`/assessments/lookup_patient?phone=${encodeURIComponent(phone)}`)
+.then(r => r.json())
+.then(data => {
+lookupBtn.textContent = 'Proceed →';
+lookupBtn.disabled = false;
+if (data.found) {
+showFeedback(
+` <strong>Patient found!</strong> Redirecting to assessment hub…`,
+'found'
+);
+setTimeout(() => window.location.href = data.hub_url, 600);
+} else {
+showFeedback(
+` <strong>New patient.</strong> Click to register and begin all 5 assessments.
+<br><a href="${data.register_url}" style="color:#92400e;font-weight:700;text-decoration:underline">→ Register Patient Now</a>`,
+'new'
+);
+}
+})
+.catch(() => {
+lookupBtn.textContent = 'Proceed →';
+lookupBtn.disabled = false;
+});
+});
+phoneLookup.addEventListener('keydown', e => { if (e.key === 'Enter') lookupBtn.click(); });
+</script>
+{% endblock %}

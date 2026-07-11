@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('admin.dashboard') }}">Home</a> › Dashboard{% endblock %}
+{% block topbar_actions %}
+<a href="{{ url_for('admin.create_user') }}" class="btn btn-accent btn-sm"> New User</a>
+{% endblock %}
+{% block content %}
+<!-- Stats Grid -->
+<div class="stat-grid">
+<div class="stat-card">
+<div class="stat-icon green"></div>
+<div>
+<div class="stat-value">{{ stats.patients }}</div>
+<div class="stat-label">Total Patients</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon blue"></div>
+<div>
+<div class="stat-value">{{ stats.users }}</div>
+<div class="stat-label">System Users</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon amber"></div>
+<div>
+<div class="stat-value">{{ stats.assessments }}</div>
+<div class="stat-label">Total Assessments</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon purple"></div>
+<div>
+<div class="stat-value">{{ stats.drafts }}</div>
+<div class="stat-label">Pending Drafts</div>
+</div>
+</div>
+</div>
+<!-- Assessment Type Breakdown -->
+<div class="stat-grid" style="margin-bottom:28px">
+<div class="stat-card">
+<div class="stat-icon" style="background:#fce7f3"></div>
+<div>
+<div class="stat-value">{{ stats.twacha }}</div>
+<div class="stat-label">Twacha (Skin)</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon" style="background:#e0e7ff"></div>
+<div>
+<div class="stat-value">{{ stats.ghrana }}</div>
+<div class="stat-label">Ghrana (Nose)</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon teal"></div>
+<div>
+<div class="stat-value">{{ stats.karna }}</div>
+<div class="stat-label">Karna (Ear)</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon amber"></div>
+<div>
+<div class="stat-value">{{ stats.netra }}</div>
+<div class="stat-label">Netra (Eye)</div>
+</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<!-- Recent Patients -->
+<div class="card">
+<div class="card-header">
+<h3> Recent Patients</h3>
+<a href="{{ url_for('admin.patients') }}" class="btn btn-ghost btn-sm">View All</a>
+</div>
+<div style="overflow:hidden">
+{% if recent_patients %}
+{% for p in recent_patients %}
+<div class="draft-item">
+<div class="draft-icon"></div>
+<div class="draft-info">
+<div class="draft-patient">{{ p.name or 'Unknown' }}</div>
+<div class="draft-meta"> {{ p.phone }} · {{ p.village or '—' }}</div>
+</div>
+<div class="draft-actions">
+<a href="{{ url_for('reports.patient_report', phone=p.phone) }}" class="btn btn-ghost btn-sm">Report</a>
+</div>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty-state">
+<div class="empty-icon"></div>
+<h3>No patients yet</h3>
+</div>
+{% endif %}
+</div>
+</div>
+<!-- Recent Users -->
+<div class="card">
+<div class="card-header">
+<h3> System Users</h3>
+<a href="{{ url_for('admin.users') }}" class="btn btn-ghost btn-sm">Manage</a>
+</div>
+<div style="overflow:hidden">
+{% for u in users %}
+<div class="draft-item">
+<div class="user-avatar" style="width:34px;height:34px;font-size:0.8rem">{{ u.full_name[0] | upper }}</div>
+<div class="draft-info">
+<div class="draft-patient">{{ u.full_name }}</div>
+<div class="draft-meta">@{{ u.username }} · {{ u.role }}</div>
+</div>
+<span class="badge {% if u.is_active %}badge-complete{% else %}badge-draft{% endif %}">
+{% if u.is_active %}Active{% else %}Inactive{% endif %}
+</span>
+</div>
+{% endfor %}
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}{{ a.type_label }} Report — {{ patient.name }}{% endblock %}
+{% block page_title %}{{ a.type_icon }} {{ a.type_label }} Report{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › <a href="{{ url_for('assessments.patient_detail', phone=patient.phone) }}">{{ patient.name }}</a> › Report{% endblock %}
+{% block topbar_actions %}
+<button onclick="window.print()" class="btn btn-accent"> Print</button>
+<a href="{{ url_for('reports.patient_report', phone=patient.phone) }}" class="btn btn-outline btn-sm no-print">Full Report</a>
+<a href="{{ url_for('assessments.' + a.assessment_type + '_edit', aid=a.id) }}" class="btn btn-ghost btn-sm no-print"> Edit</a>
+{% endblock %}
+{% block content %}
+<div id="printable-report">
+<div class="report-header">
+<div class="report-hospital">Mahaganapati Ayurvedic Medical College and Hospital, Dharwad</div>
+<div class="report-title-big">AYURGRAMA 3.0</div>
+<div class="report-sub">Indriya Arogya Abhiyana · {{ a.type_label }}</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+<div class="report-section">
+<div class="report-section-title"> Patient Details</div>
+<div class="report-section-body">
+<div class="report-field"><span class="report-field-label">Name</span><span class="report-field-value font-bold">{{ patient.name or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Phone</span><span class="report-field-value">{{ patient.phone }}</span></div>
+<div class="report-field"><span class="report-field-label">Age / Sex</span><span class="report-field-value">{{ patient.age or '—' }} / {{ patient.sex or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Village</span><span class="report-field-value">{{ patient.village or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Date</span><span class="report-field-value">{{ a.assessment_date or a.updated_at.strftime('%d-%m-%Y') }}</span></div>
+</div>
+</div>
+<div class="report-section">
+<div class="report-section-title"> Examiner Details</div>
+<div class="report-section-body">
+<div class="report-field"><span class="report-field-label">Examiner</span><span class="report-field-value font-bold">{{ a.examiner.full_name }}</span></div>
+<div class="report-field"><span class="report-field-label">Designation</span><span class="report-field-value">{{ a.examiner.designation or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">College</span><span class="report-field-value">Mahaganapati AMC&H, Dharwad</span></div>
+</div>
+</div>
+</div>
+<div class="report-section">
+<div class="report-section-title">{{ a.type_icon }} Assessment Findings</div>
+<div class="report-section-body">
+{% include 'reports/_' + a.assessment_type + '_summary.html' %}
+</div>
+</div>
+<div style="text-align:center;padding:20px 0;border-top:2px solid var(--primary);margin-top:30px">
+<p style="font-style:italic;color:var(--primary);font-weight:600">"स्वस्थ इन्द्रिय — स्वस्थ जीवन"</p>
+<p style="font-size:0.78rem;color:var(--text-muted)">Early Identification · Timely Guidance · Better Health</p>
+<p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Mahaganapati Ayurvedic Medical College and Hospital, Dharwad</p>
+</div>
+</div>
+{% endblock %}

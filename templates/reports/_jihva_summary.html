@@ -1,0 +1,24 @@
+<div class="report-grid">
+<div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Size</span><span class="report-field-value">{{ a.jihva_size or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Movement</span><span class="report-field-value">{{ a.jihva_movement or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Moisture</span><span class="report-field-value">{{ a.jihva_moisture or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Colour</span><span class="report-field-value">{{ a.jihva_colour or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Coating</span><span class="report-field-value">{{ a.jihva_coating or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Distribution</span><span class="report-field-value">{{ a.coating_distribution or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Papillae</span><span class="report-field-value">{{ a.papillae or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha_jihva or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
+<div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+</div>
+<div style="margin-top:10px;background:var(--surface-2);border-radius:8px;padding:12px">
+<p style="font-size:0.82rem;font-weight:600;margin-bottom:8px">Taste Assessment</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+{% for label, val in [('Sweet', a.taste_sweet),('Sour', a.taste_sour),('Salty', a.taste_salty),('Bitter', a.taste_bitter),('Astringent', a.taste_astringent),('Pungent', a.taste_pungent)] %}
+<div style="font-size:0.8rem"><span style="color:var(--text-muted)">{{ label }}: </span><strong>{{ val or '—' }}</strong></div>
+{% endfor %}
+</div>
+</div>
+{% if a.possible_jihva_vikara %}
+<div class="report-field" style="margin-top:8px"><span class="report-field-label">Possible Vikara</span><span class="report-field-value">{{ a.possible_jihva_vikara }}</span></div>
+{% endif %}

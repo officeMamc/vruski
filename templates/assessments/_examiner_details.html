@@ -1,0 +1,16 @@
+{# _examiner_details.html — shared examiner partial #}
+<div class="form-section">
+<div class="form-section-header"><h3> Examiner Details</h3></div>
+<div class="form-section-body">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Examiner Name</label>
+<input class="form-control" type="text" value="{{ current_user.full_name }}" disabled>
+</div>
+<div class="form-group">
+<label class="form-label">Designation / College</label>
+<input class="form-control" type="text" value="{{ current_user.designation or 'Mahaganapati AMC&H, Dharwad' }}" disabled>
+</div>
+</div>
+</div>
+</div>

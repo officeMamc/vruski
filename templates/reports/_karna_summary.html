@@ -1,0 +1,14 @@
+<div class="report-grid">
+<div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha_karna or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Cerumen</span><span class="report-field-value">{{ a.cerumen or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Canal Appearance</span><span class="report-field-value">{{ a.canal_appearance or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Rinne Right</span><span class="report-field-value">{{ a.rinne_right_result or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Rinne Left</span><span class="report-field-value">{{ a.rinne_left_result or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Weber</span><span class="report-field-value">{{ a.weber_result or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
+<div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+</div>
+{% if a.possible_karna_vikara %}
+<div class="report-field" style="margin-top:8px"><span class="report-field-label">Possible Vikara</span><span class="report-field-value">{{ a.possible_karna_vikara }}</span></div>
+{% endif %}

@@ -1,0 +1,383 @@
+{% extends 'base.html' %}
+{% set is_edit = assessment is not none %}
+{% set a = assessment %}
+{% block title %}Jihva Indriya Pariksha{% endblock %}
+{% block page_title %} Jihva Indriya Pariksha{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › {% if patient %}<a href="{{ url_for('assessments.patient_hub', phone=patient.phone) }}">{{ patient.name }}</a> › {% endif %}Jihva Assessment{% endblock %}
+{% block topbar_actions %}
+{% if is_edit and assessment.status == 'complete' %}
+<a href="{{ url_for('reports.assessment_report', atype='jihva', aid=assessment.id) }}" class="btn btn-accent btn-sm"> View Report</a>
+{% endif %}
+{% endblock %}
+{% block content %}
+<form method="POST" id="assessmentForm"
+action="{% if is_edit %}{{ url_for('assessments.jihva_edit', aid=a.id) }}{% else %}{{ url_for('assessments.jihva_new') }}{% endif %}">
+{% include 'assessments/_personal_details.html' %}
+{# ── Section 2: Medical & Dental History ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 2. Medical &amp; Dental History Related to Jihva</h3></div>
+<div class="form-section-body">
+<div style="display:grid;gap:10px">
+{% set hist_items = [
+('burning_sensation','Burning Sensation in Tongue'),
+('pain_tongue','Pain in Tongue'),
+('difficulty_taste','Difficulty in Taste'),
+('loss_of_taste','Loss of Taste'),
+('dry_mouth','Dry Mouth'),
+('excess_salivation','Excess Salivation'),
+('tongue_ulcer','Tongue Ulcer'),
+('bad_breath','Bad Breath (Halitosis)'),
+('difficulty_speech','Difficulty in Speech'),
+('difficulty_swallowing','Difficulty in Swallowing'),
+('prev_oral_surgery','Previous Oral Surgery'),
+('diabetes','Diabetes'),
+('smoking_tobacco','Smoking / Tobacco Chewing'),
+('alcohol_use','Alcohol Use'),
+] %}
+{% for fname, flabel in hist_items %}
+<div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
+<span style="font-size:0.88rem;min-width:280px">{{ flabel }}</span>
+<div class="check-group">
+{% for v in ['Yes','No'] %}
+<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}"
+{% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+<div class="form-group mt-2">
+<label class="form-label">Other Relevant Medical History</label>
+<textarea class="form-control" name="other_history" rows="2"
+placeholder="Additional history…">{{ a.other_history if a else '' }}</textarea>
+</div>
+</div>
+</div>
+</div>
+{# ── Section 3: Prakriti & Lifestyle ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 3. Prakriti &amp; Lifestyle Assessment</h3></div>
+<div class="form-section-body">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Prakriti</label>
+<div class="check-group">
+{% for v in ['Vata','Pitta','Kapha','Mixed'] %}
+<label class="check-item"><input type="radio" name="prakriti" value="{{ v }}"
+{% if a and a.prakriti==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Occupation</label>
+<input class="form-control" name="occupation" value="{{ a.occupation if a else '' }}" placeholder="Occupation…">
+</div>
+<div class="form-group">
+<label class="form-label">Oral Hygiene Maintained</label>
+<div class="check-group">
+{% for v in ['Yes','No'] %}
+<label class="check-item"><input type="radio" name="oral_hygiene" value="{{ v }}"
+{% if a and a.oral_hygiene==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Brushing Frequency</label>
+<div class="check-group">
+{% for v in ['Once','Twice','More than twice'] %}
+<label class="check-item"><input type="radio" name="brushing_frequency" value="{{ v }}"
+{% if a and a.brushing_frequency==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Tongue Cleaning Habit</label>
+<div class="check-group">
+{% for v in ['Daily','Occasionally','Never'] %}
+<label class="check-item"><input type="radio" name="tongue_cleaning_habit" value="{{ v }}"
+{% if a and a.tongue_cleaning_habit==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Diet</label>
+<div class="check-group">
+{% for v in ['Satvika','Mixed','Junk food'] %}
+<label class="check-item"><input type="radio" name="diet" value="{{ v }}"
+{% if a and a.diet==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Water Intake</label>
+<input class="form-control" name="water_intake" value="{{ a.water_intake if a else '' }}" placeholder="Litres/day…">
+</div>
+<div class="form-group">
+<label class="form-label">Spicy Food Intake</label>
+<div class="check-group">
+{% for v in ['Low','Moderate','High'] %}
+<label class="check-item"><input type="radio" name="spicy_food_intake" value="{{ v }}"
+{% if a and a.spicy_food_intake==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Tea / Coffee</label>
+<div class="check-group">
+{% for v in ['Yes','No'] %}
+<label class="check-item"><input type="radio" name="tea_coffee" value="{{ v }}"
+{% if a and a.tea_coffee==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
+</div>
+{# ── Section 4: Jihva Examination ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 4. Jihva Indriya Examination</h3></div>
+<div class="form-section-body">
+<h4 style="color:var(--primary);margin-bottom:12px">A. General Appearance</h4>
+<div class="form-grid" style="margin-bottom:16px">
+<div class="form-group">
+<label class="form-label">Size</label>
+<div class="check-group">
+{% for v in ['Small','Medium','Large'] %}
+<label class="check-item"><input type="radio" name="jihva_size" value="{{ v }}"
+{% if a and a.jihva_size==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Shape</label>
+<input class="form-control" name="jihva_shape" value="{{ a.jihva_shape if a else '' }}" placeholder="Describe shape…">
+</div>
+<div class="form-group">
+<label class="form-label">Movement</label>
+<div class="check-group">
+{% for v in ['Normal','Restricted','Tremor'] %}
+<label class="check-item"><input type="radio" name="jihva_movement" value="{{ v }}"
+{% if a and a.jihva_movement==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Moisture</label>
+<div class="check-group">
+{% for v in ['Moist','Dry'] %}
+<label class="check-item"><input type="radio" name="jihva_moisture" value="{{ v }}"
+{% if a and a.jihva_moisture==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Tenderness</label>
+<div class="check-group">
+{% for v in ['Present','Absent'] %}
+<label class="check-item"><input type="radio" name="jihva_tenderness" value="{{ v }}"
+{% if a and a.jihva_tenderness==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:12px">B. Colour</h4>
+<div class="form-group" style="margin-bottom:12px">
+<div class="check-group">
+{% set colour_opts = ['Pink (Normal)','Pale','Red','Yellow','Bluish','Purple','Black'] %}
+{% set cv = (a.jihva_colour or '') if a else '' %}
+{% for opt in colour_opts %}
+<label class="check-item">
+<input type="checkbox" name="jihva_colour" value="{{ opt }}"
+{% if opt in cv %}checked{% endif %}>{{ opt }}
+</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group" style="margin-bottom:16px">
+<label class="form-label">Other Findings</label>
+<input class="form-control" name="colour_other" value="{{ a.colour_other if a else '' }}" placeholder="Other colour findings…">
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:12px">C. Coating</h4>
+<div class="form-group" style="margin-bottom:10px">
+<div class="check-group">
+{% set coat_opts = ['None','Thin White','Thick White','Yellow','Brown','Black'] %}
+{% set coatv = (a.jihva_coating or '') if a else '' %}
+{% for opt in coat_opts %}
+<label class="check-item">
+<input type="checkbox" name="jihva_coating" value="{{ opt }}"
+{% if opt in coatv %}checked{% endif %}>{{ opt }}
+</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group" style="margin-bottom:16px">
+<label class="form-label">Distribution</label>
+<div class="check-group">
+{% for v in ['Localized','Generalized'] %}
+<label class="check-item"><input type="radio" name="coating_distribution" value="{{ v }}"
+{% if a and a.coating_distribution==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:12px">D. Surface</h4>
+<div style="display:grid;gap:10px;margin-bottom:12px">
+<div class="form-group">
+<label class="form-label">Papillae</label>
+<div class="check-group">
+{% for v in ['Normal','Atrophied','Hypertrophied'] %}
+<label class="check-item"><input type="radio" name="papillae" value="{{ v }}"
+{% if a and a.papillae==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+{% for fname, flabel in [('fissures','Fissures'),('ulcer','Ulcer'),('swelling','Swelling'),('indentations','Indentations (Teeth Marks)'),('cracks','Cracks')] %}
+<div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
+<span style="font-size:0.88rem;min-width:240px">{{ flabel }}</span>
+<div class="check-group">
+{% for v in ['Present','Absent'] %}
+<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}"
+{% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+<div class="form-group mt-2">
+<label class="form-label">Other Abnormalities</label>
+<input class="form-control" name="surface_other" value="{{ a.surface_other if a else '' }}" placeholder="Describe…">
+</div>
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:12px">E. Taste Assessment</h4>
+<div style="background:var(--surface-2);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px">
+{% for fname, flabel in [('taste_sweet','Sweet'),('taste_sour','Sour'),('taste_salty','Salty'),('taste_bitter','Bitter'),('taste_astringent','Astringent'),('taste_pungent','Pungent')] %}
+<div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
+<span style="font-size:0.88rem;min-width:130px;font-weight:500">{{ flabel }}</span>
+<div class="check-group">
+{% for v in ['Normal','Reduced','Absent'] %}
+<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}"
+{% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+{% endfor %}
+</div>
+<hr class="divider">
+<h4 style="color:var(--primary);margin-bottom:10px">F. Interpretation</h4>
+<div class="check-group">
+{% set interp_opts = ['Normal Jihva','Vata Dominance','Pitta Dominance','Kapha Dominance','Mixed Dosha','Further Evaluation Required'] %}
+{% set iv = (a.interpretation or '') if a else '' %}
+{% for opt in interp_opts %}
+<label class="check-item">
+<input type="checkbox" name="interpretation" value="{{ opt }}"
+{% if opt in iv %}checked{% endif %}>{{ opt }}
+</label>
+{% endfor %}
+</div>
+</div>
+</div>
+{# ── Section 5: Jihva Prakriti ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 5. Jihva Prakriti Assessment</h3></div>
+<div class="form-section-body">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Colour</label>
+<div class="check-group">{% for v in ['Pink','Pale','Red','Yellow'] %}<label class="check-item"><input type="radio" name="prakriti_colour" value="{{ v }}" {% if a and a.prakriti_colour==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Texture</label>
+<div class="check-group">{% for v in ['Smooth','Rough','Dry','Moist'] %}<label class="check-item"><input type="radio" name="prakriti_texture" value="{{ v }}" {% if a and a.prakriti_texture==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Thickness</label>
+<div class="check-group">{% for v in ['Thin','Moderate','Thick'] %}<label class="check-item"><input type="radio" name="prakriti_thickness" value="{{ v }}" {% if a and a.prakriti_thickness==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Coating</label>
+<div class="check-group">{% for v in ['None','Mild','Moderate','Heavy'] %}<label class="check-item"><input type="radio" name="prakriti_coating" value="{{ v }}" {% if a and a.prakriti_coating==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+<div class="form-group">
+<label class="form-label">Dominant Dosha (Jihva Prakriti)</label>
+<div class="check-group">{% for v in ['Vata','Pitta','Kapha','Mixed'] %}<label class="check-item"><input type="radio" name="dominant_dosha_jihva" value="{{ v }}" {% if a and a.dominant_dosha_jihva==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+</div>
+</div>
+</div>
+</div>
+{# ── Section 6: Ayurvedic & Final ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 6. Ayurvedic &amp; Final Assessment</h3></div>
+<div class="form-section-body">
+<div class="form-grid">
+<div class="form-group">
+<label class="form-label">Dosha Involvement</label>
+<div class="check-group">
+{% set dv = (a.dosha_involvement or '') if a else '' %}
+{% for v in ['Vata','Pitta','Kapha'] %}
+<label class="check-item"><input type="checkbox" name="dosha_involvement" value="{{ v }}"
+{% if v in dv %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group" style="grid-column:1/-1">
+<label class="form-label">Possible Jihva Vikara</label>
+<textarea class="form-control" name="possible_jihva_vikara" rows="2" placeholder="Possible tongue conditions…">{{ a.possible_jihva_vikara if a else '' }}</textarea>
+</div>
+<div class="form-group">
+<label class="form-label">Final Assessment</label>
+<div class="check-group">
+{% for v in ['Normal Jihva','Abnormal Findings','Referred'] %}
+<label class="check-item"><input type="radio" name="final_assessment" value="{{ v }}"
+{% if a and a.final_assessment==v %}checked{% endif %}>{{ v }}</label>
+{% endfor %}
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">If Referred, Reason</label>
+<input class="form-control" name="referral_reason" value="{{ a.referral_reason if a else '' }}" placeholder="Referral reason…">
+</div>
+</div>
+</div>
+</div>
+{# ── Section 7: Advice ── #}
+<div class="form-section">
+<div class="form-section-header"><h3> 7. Advice Given</h3></div>
+<div class="form-section-body">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+{% for fname, flabel in [
+('advice_oral_hygiene','Maintain oral hygiene'),
+('advice_clean_tongue','Clean tongue daily'),
+('advice_drink_water','Drink adequate water'),
+('advice_avoid_tobacco','Avoid tobacco and smoking'),
+('advice_avoid_spicy','Avoid excess spicy food'),
+('advice_balanced_diet','Maintain balanced diet'),
+('advice_dinacharya','Follow Dinacharya'),
+('advice_yoga','Yoga / Pranayama'),
+('advice_dental_ent','Dental / ENT consultation if required'),
+] %}
+<label class="check-item" style="border-radius:8px;justify-content:flex-start;padding:8px 14px">
+<input type="checkbox" name="{{ fname }}" {% if a and a[fname] %}checked{% endif %}> &nbsp;{{ flabel }}
+</label>
+{% endfor %}
+</div>
+<div class="form-group mt-3">
+<label class="form-label">Other Advice</label>
+<input class="form-control" name="advice_other" value="{{ a.advice_other if a else '' }}" placeholder="Additional advice…">
+</div>
+</div>
+</div>
+{% include 'assessments/_examiner_details.html' %}
+<div class="form-action-bar">
+<div class="autosave-status" id="autosaveStatus">
+{% if is_edit %}Last saved {{ a.updated_at.strftime('%H:%M') }}{% else %}Unsaved{% endif %}
+</div>
+<div class="flex gap-3">
+<a href="{% if patient %}{{ url_for('assessments.patient_hub', phone=patient.phone) }}{% else %}{{ url_for('assessments.dashboard') }}{% endif %}" class="btn btn-ghost">Cancel</a>
+<button type="submit" name="action" value="draft" class="btn btn-outline"> Save Draft</button>
+<button type="submit" name="action" value="complete" class="btn btn-primary btn-lg"> Complete &amp; Return to Hub</button>
+</div>
+</div>
+</form>
+{% endblock %}
+{% block scripts %}{% if is_edit %}<script>window.ASSESSMENT_ID={{ a.id }};window.ASSESSMENT_TYPE='jihva';</script>{% endif %}{% endblock %}

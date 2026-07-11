@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}All Patients{% endblock %}
+{% block page_title %}All Patients{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('admin.dashboard') }}">Admin</a> › Patients{% endblock %}
+{% block content %}
+<div class="card">
+<div class="card-header">
+<h3> Patient Registry ({{ patients|length }})</h3>
+<form method="GET" style="display:flex;gap:8px">
+<div class="search-bar" style="width:280px">
+<span class="search-icon"></span>
+<input type="text" name="q" value="{{ q }}" placeholder="Search name or phone…">
+</div>
+<button class="btn btn-primary btn-sm">Search</button>
+{% if q %}<a href="{{ url_for('admin.patients') }}" class="btn btn-ghost btn-sm">Clear</a>{% endif %}
+</form>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Name</th><th>Phone</th><th>Age/Sex</th><th>Village</th>
+<th>Assessments</th><th>Last Updated</th><th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for p in patients %}
+{% set count = p.twacha_assessments.count() + p.ghrana_assessments.count() + p.karna_assessments.count() + p.netra_assessments.count() %}
+<tr>
+<td class="font-bold">{{ p.name or '—' }}</td>
+<td> {{ p.phone }}</td>
+<td style="color:var(--text-muted)">{{ p.age or '—' }} / {{ p.sex or '—' }}</td>
+<td style="color:var(--text-muted)">{{ p.village or '—' }}</td>
+<td><span class="badge badge-complete">{{ count }}</span></td>
+<td style="color:var(--text-muted);font-size:0.8rem">{{ p.updated_at.strftime('%d %b %Y') }}</td>
+<td>
+<div class="flex gap-2">
+<a href="{{ url_for('assessments.patient_detail', phone=p.phone) }}" class="btn btn-ghost btn-sm">History</a>
+<a href="{{ url_for('reports.patient_report', phone=p.phone) }}" class="btn btn-outline btn-sm">Report</a>
+</div>
+</td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="text-center text-muted" style="padding:40px">No patients found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+{% endblock %}

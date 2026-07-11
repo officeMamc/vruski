@@ -1,0 +1,18 @@
+{% set a = a %}
+<div class="report-grid">
+<div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Skin Type</span><span class="report-field-value">{{ a.skin_type_twacha or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Colour</span><span class="report-field-value">{{ a.colour or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Moisture</span><span class="report-field-value">{{ a.moisture or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Texture</span><span class="report-field-value">{{ a.texture or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Temperature</span><span class="report-field-value">{{ a.temperature_exam or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Lesions</span><span class="report-field-value">{{ a.lesions or 'None' }}</span></div>
+<div class="report-field"><span class="report-field-label">Scaling</span><span class="report-field-value">{{ a.scaling or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Edema</span><span class="report-field-value">{{ a.edema or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Lustre (Prabha)</span><span class="report-field-value">{{ a.lustre or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Dosha Involvement</span><span class="report-field-value">{{ a.dosha_involvement or '—' }}</span></div>
+<div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+</div>
+{% if a.possible_twacha_vikara %}
+<div class="report-field" style="margin-top:8px"><span class="report-field-label">Possible Vikara</span><span class="report-field-value">{{ a.possible_twacha_vikara }}</span></div>
+{% endif %}

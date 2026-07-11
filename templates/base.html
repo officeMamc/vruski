@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Ayurgrama 3.0{% endblock %} — Mahaganapati AMC</title>
+<meta name="description" content="Ayurgrama 3.0 Indriya Arogya Abhiyana — Survey Management System, Mahaganapati Ayurvedic Medical College and Hospital, Dharwad">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="app-wrapper">
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand">
+<div class="brand-logo">
+<div class="logo-icon"></div>
+<div>
+<div class="brand-name">Mahaganapati AMC&H</div>
+<div class="brand-sub">Dharwad, Karnataka</div>
+</div>
+</div>
+<div class="brand-tagline"> Ayurgrama 3.0 — Indriya Arogya Abhiyana </div>
+</div>
+<nav class="sidebar-nav">
+{% if current_user.is_admin %}
+<div class="nav-section-label">Administration</div>
+<a href="{{ url_for('admin.dashboard') }}" class="nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+<span class="nav-icon"></span> Admin Dashboard
+</a>
+<a href="{{ url_for('admin.users') }}" class="nav-link {% if request.endpoint in ['admin.users','admin.create_user','admin.edit_user'] %}active{% endif %}">
+<span class="nav-icon"></span> Manage Users
+</a>
+<a href="{{ url_for('admin.patients') }}" class="nav-link {% if request.endpoint == 'admin.patients' %}active{% endif %}">
+<span class="nav-icon"></span> All Patients
+</a>
+{% endif %}
+<div class="nav-section-label">Assessments</div>
+<a href="{{ url_for('assessments.dashboard') }}" class="nav-link {% if request.endpoint == 'assessments.dashboard' %}active{% endif %}">
+<span class="nav-icon"></span> My Dashboard
+</a>
+<div class="nav-section-label">New Assessment</div>
+<a href="{{ url_for('assessments.twacha_new') }}" class="nav-link {% if 'twacha' in request.endpoint %}active{% endif %}">
+<span class="nav-icon"></span> Twacha (Skin)
+</a>
+<a href="{{ url_for('assessments.ghrana_new') }}" class="nav-link {% if 'ghrana' in request.endpoint %}active{% endif %}">
+<span class="nav-icon"></span> Ghrana (Nose)
+</a>
+<a href="{{ url_for('assessments.karna_new') }}" class="nav-link {% if 'karna' in request.endpoint %}active{% endif %}">
+<span class="nav-icon"></span> Karna (Ear)
+</a>
+<a href="{{ url_for('assessments.netra_new') }}" class="nav-link {% if 'netra' in request.endpoint %}active{% endif %}">
+<span class="nav-icon"></span> Netra (Eye)
+</a>
+</nav>
+<div class="sidebar-footer">
+<div class="user-card">
+<div class="user-avatar">{{ current_user.full_name[0] | upper }}</div>
+<div class="user-info">
+<div class="user-name">{{ current_user.full_name }}</div>
+<div class="user-role">{{ current_user.role }}</div>
+</div>
+</div>
+<a href="{{ url_for('auth.logout') }}" class="logout-btn">
+<span></span> Sign Out
+</a>
+</div>
+</aside>
+<!-- ── MAIN CONTENT ── -->
+<div class="main-content">
+<!-- Topbar -->
+<header class="topbar">
+<div class="flex items-center gap-3">
+<button class="btn btn-ghost btn-icon" id="sidebarToggle" style="display:none" aria-label="Toggle sidebar"></button>
+<div class="page-title-wrap">
+<h2>{% block page_title %}Dashboard{% endblock %}</h2>
+<div class="breadcrumb">{% block breadcrumb %}{% endblock %}</div>
+</div>
+</div>
+<div class="topbar-right">
+{% block topbar_actions %}{% endblock %}
+</div>
+</header>
+<!-- Flash messages -->
+<div class="flash-container">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category }}" role="alert">
+<span>{% if category == 'success' %}{% elif category == 'danger' %}{% elif category == 'warning' %}{% else %}ℹ{% endif %}</span>
+{{ message }}
+<button class="alert-close" onclick="this.parentElement.remove()"></button>
+</div>
+{% endfor %}
+{% endwith %}
+</div>
+<!-- Page body -->
+<main class="page-body">
+{% block content %}{% endblock %}
+</main>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

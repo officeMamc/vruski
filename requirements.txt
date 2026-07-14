@@ -8,4 +8,4 @@ SQLAlchemy==2.0.36
 email-validator==2.2.0
 xhtml2pdf==0.2.16
 reportlab==4.2.5
-Pillow==11.0.0
+

@@ -6,254 +6,344 @@
 {% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › Netra Assessment{% endblock %}
 {% block topbar_actions %}
 {% if is_edit and assessment.status == 'complete' %}
-<a href="{{ url_for('reports.assessment_report', atype='netra', aid=assessment.id) }}" class="btn btn-accent btn-sm"> View Report</a>
+<a href="{{ url_for('reports.assessment_report', atype='netra', aid=assessment.id) }}" class="btn btn-accent btn-sm">
+    View Report</a>
 {% endif %}
 {% endblock %}
 {% block content %}
 <form method="POST" id="assessmentForm"
-action="{% if is_edit %}{{ url_for('assessments.netra_edit', aid=a.id) }}{% else %}{{ url_for('assessments.netra_new') }}{% endif %}">
-{% include 'assessments/_personal_details.html' %}
-{# ── Section 2: Eye History ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 2. History Related to Eye</h3></div>
-<div class="form-section-body">
-<div style="display:grid;gap:10px">
-{% set eye_hist = [
-('eye_pain','Do you have any pain in the eyes?'),
-('eye_redness','Do you have redness in the eyes?'),
-('eye_watering','Do you have watering or discharge from the eyes?'),
-('eye_itching','Do you have itching or burning sensation in the eyes?'),
-('distant_vision_difficulty','Do you have any difficulty in seeing distant objects?'),
-('near_vision_difficulty','Do you have any difficulty in seeing near objects?'),
-('double_vision','Do you see double or blurred?'),
-('headache_eye','Do you have any headache related to eye problem?'),
-('trauma_history','Do you have any history of trauma to the eyes?'),
-('spectacles_use','Do you use spectacles / contact lenses?'),
-('eye_disease_history','Do you have any history of eye disease in the past?'),
-('systemic_illness','Any systemic illness — Diabetes / Hypertension?'),
-('family_eye_disease','Any family history of eye disease?'),
-] %}
-{% for fname, flabel in eye_hist %}
-<div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
-<span style="font-size:0.85rem;min-width:360px">{{ flabel }}</span>
-<div class="check-group">
-{% for v in ['Yes','No'] %}
-<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}"
-{% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>
-{% endfor %}
-</div>
-</div>
-{% endfor %}
-<div class="form-group mt-2">
-<label class="form-label">Any Other Relevant Medical History</label>
-<textarea class="form-control" name="other_eye_history" rows="2" placeholder="Additional history…">{{ a.other_eye_history if a else '' }}</textarea>
-</div>
-</div>
-</div>
-</div>
-{# ── Section 3: Visual Function Tests ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 3. Visual Function Tests</h3></div>
-<div class="form-section-body">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
-<div>
-<p style="font-weight:600;font-size:0.85rem;margin-bottom:8px">Visual Acuity — Distance (Snellen Chart)</p>
-<div class="form-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="form-group"><label class="form-label">Right Eye (OD)</label><input class="form-control" name="va_distance_right" value="{{ a.va_distance_right if a else '' }}" placeholder="e.g. 6/6"></div>
-<div class="form-group"><label class="form-label">Left Eye (OS)</label><input class="form-control" name="va_distance_left" value="{{ a.va_distance_left if a else '' }}" placeholder="e.g. 6/6"></div>
-</div>
-</div>
-<div>
-<p style="font-weight:600;font-size:0.85rem;margin-bottom:8px">Near Vision (N type)</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="form-group"><label class="form-label">Right Eye (OD)</label><input class="form-control" name="va_near_right" value="{{ a.va_near_right if a else '' }}" placeholder="e.g. N6"></div>
-<div class="form-group"><label class="form-label">Left Eye (OS)</label><input class="form-control" name="va_near_left" value="{{ a.va_near_left if a else '' }}" placeholder="e.g. N6"></div>
-</div>
-</div>
-</div>
-<div class="form-grid">
-<div class="form-group">
-<label class="form-label">Colour Vision (Ishihara Chart)</label>
-<div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input type="radio" name="colour_vision" value="{{ v }}" {% if a and a.colour_vision==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-<div class="form-group">
-<label class="form-label">Visual Fields (Confrontation Test)</label>
-<div class="check-group">{% for v in ['Full in all quadrants','Defect'] %}<label class="check-item"><input type="radio" name="visual_fields" value="{{ v }}" {% if a and a.visual_fields==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-<div class="form-group">
-<label class="form-label">Visual Field Defect (if any)</label>
-<input class="form-control" name="visual_fields_defect" value="{{ a.visual_fields_defect if a else '' }}" placeholder="Describe defect…">
-</div>
-<div class="form-group">
-<label class="form-label">Pupillary Reflex — Direct</label>
-<div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input type="radio" name="pupillary_direct" value="{{ v }}" {% if a and a.pupillary_direct==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-<div class="form-group">
-<label class="form-label">Pupillary Reflex — Consensual</label>
-<div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input type="radio" name="pupillary_consensual" value="{{ v }}" {% if a and a.pupillary_consensual==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-<div class="form-group">
-<label class="form-label">Accommodation (Near-Far Test)</label>
-<div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input type="radio" name="accommodation" value="{{ v }}" {% if a and a.accommodation==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-</div>
-</div>
-</div>
-{# ── Section 4: External Examination ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 4. External Examination</h3></div>
-<div class="form-section-body">
-<div style="display:grid;gap:10px">
-{% set ext_items = [
-('eyebrows','Eyebrows (Bhrū) — Shape, symmetry, hair loss'),
-('eyelids','Eyelids (Vartma) — Position, swelling, deformity'),
-('eyelashes','Eyelashes (Pakshma) — Growth, direction, loss'),
-('conjunctiva','Conjunctiva (Shukla) — Colour, congestion, pallor, icterus'),
-('sclera','Sclera (Shukla Mandala) — Colour, icterus, spots'),
-('cornea','Cornea (Krishna Mandala) — Clarity, transparency'),
-('anterior_chamber','Anterior Chamber — Depth, clarity'),
-('iris','Iris — Colour, pattern'),
-('pupil','Pupil (Mani) — Size, shape, equality, reaction to light'),
-('lens','Lens — Clarity'),
-('lacrimal_apparatus','Lacrimal Apparatus — Tears, discharge, lacrimal sac'),
-] %}
-{% for fname, flabel in ext_items %}
-<div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
-<span style="font-size:0.82rem;min-width:360px">{{ flabel }}</span>
-<div class="check-group">
-{% if fname in ['cornea','lens'] %}
-{% set opts = ['Clear','Opacity'] %}
-{% else %}
-{% set opts = ['Normal','Abnormal'] %}
-{% endif %}
-{% for v in opts %}<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}" {% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>{% endfor %}
-</div>
-</div>
-{% endfor %}
-{% for fname, flabel in [('nystagmus','Nystagmus (Anuvartana)'),('squint','Squint (Strabismus)')] %}
-<div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
-<span style="font-size:0.82rem;min-width:360px">{{ flabel }}</span>
-<div class="check-group">{% for v in ['Absent','Present'] %}<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}" {% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-{% endfor %}
-</div>
-</div>
-</div>
-{# ── Section 5: Extraocular ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 5. Extraocular Examination</h3></div>
-<div class="form-section-body">
-<div class="form-grid">
-<div class="form-group">
-<label class="form-label">Extraocular Movements</label>
-<div class="check-group">{% for v in ['Full & Painless','Painful','Restricted'] %}<label class="check-item"><input type="radio" name="extraocular_movements" value="{{ v }}" {% if a and a.extraocular_movements==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-<div class="form-group">
-<label class="form-label">Specify (if Restricted)</label>
-<input class="form-control" name="extraocular_specify" value="{{ a.extraocular_specify if a else '' }}" placeholder="Specify…">
-</div>
-<div class="form-group">
-<label class="form-label">Ocular Motility</label>
-<div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input type="radio" name="ocular_motility" value="{{ v }}" {% if a and a.ocular_motility==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-<div class="form-group">
-<label class="form-label">Orbital Examination</label>
-<div class="check-group">{% for v in ['Absent','Present'] %}<label class="check-item"><input type="radio" name="orbital_exam" value="{{ v }}" {% if a and a.orbital_exam==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-</div>
-<div class="form-group">
-<label class="form-label">Orbital Specify</label>
-<input class="form-control" name="orbital_specify" value="{{ a.orbital_specify if a else '' }}" placeholder="Specify orbital findings…">
-</div>
-</div>
-</div>
-</div>
-{# ── Section 6: Fundus ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 6. Fundus Examination (If Examined)</h3></div>
-<div class="form-section-body">
-<div class="form-grid">
-{% for fname, flabel in [('optic_disc','Optic Disc'),('macula','Macula'),('retinal_vessels','Retinal Vessels'),('retina','Retina'),('fundus_abnormality','Any Abnormality')] %}
-<div class="form-group">
-<label class="form-label">{{ flabel }}</label>
-<input class="form-control" name="{{ fname }}" value="{{ a[fname] if a else '' }}" placeholder="Describe…">
-</div>
-{% endfor %}
-</div>
-</div>
-</div>
-{# ── Section 7: Ayurvedic Netra Pariksha ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 7. Ayurvedic Netra Pariksha</h3></div>
-<div class="form-section-body">
-<div style="display:grid;gap:10px">
-{% set netra_params = [
-('netra_varna','Netra Varna (Colour)'),
-('drishti','Drishti (Vision/Clarity)'),
-('akriti','Akriti (Shape of Eye)'),
-('cheshta','Cheshta (Movement)'),
-('ashru','Ashru (Tears)'),
-('abhishyanda','Abhishyanda (Discharge)'),
-('raga','Raga (Redness)'),
-('shopha','Shopha (Swelling)'),
-('vedana','Vedana (Pain)'),
-] %}
-{% for fname, flabel in netra_params %}
-<div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
-<span style="font-size:0.88rem;font-weight:500">{{ flabel }}</span>
-<div class="check-group">{% for v in ['Prakrita','Vikrita'] %}<label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}" {% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
-<input class="form-control" name="{{ fname }}_specify" value="{{ a[fname+'_specify'] if a else '' }}" placeholder="Specify (if Vikrita)…" style="height:36px">
-</div>
-{% endfor %}
-</div>
-</div>
-</div>
-{# ── Section 8: Other Tests ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 8. Other Tests (If Required)</h3></div>
-<div class="form-section-body">
-<div class="form-grid">
-<div class="form-group" style="grid-column:1/-1">
-<label class="form-label">Slit Lamp Examination</label>
-<input class="form-control" name="slit_lamp" value="{{ a.slit_lamp if a else '' }}" placeholder="Findings…">
-</div>
-<div class="form-group"><label class="form-label">IOP — Right Eye (mmHg)</label><input class="form-control" name="iop_right" value="{{ a.iop_right if a else '' }}" placeholder="IOP right…"></div>
-<div class="form-group"><label class="form-label">IOP — Left Eye (mmHg)</label><input class="form-control" name="iop_left" value="{{ a.iop_left if a else '' }}" placeholder="IOP left…"></div>
-<div class="form-group"><label class="form-label">Tear Film Break Up Time (TBUT)</label><input class="form-control" name="tbut" value="{{ a.tbut if a else '' }}" placeholder="Seconds…"></div>
-<div class="form-group"><label class="form-label">Schirmer's Test — Right</label><input class="form-control" name="schirmer_right" value="{{ a.schirmer_right if a else '' }}" placeholder="mm/5min…"></div>
-<div class="form-group"><label class="form-label">Schirmer's Test — Left</label><input class="form-control" name="schirmer_left" value="{{ a.schirmer_left if a else '' }}" placeholder="mm/5min…"></div>
-<div class="form-group"><label class="form-label">Any Other Test</label><input class="form-control" name="other_test" value="{{ a.other_test if a else '' }}" placeholder="Specify…"></div>
-</div>
-</div>
-</div>
-{# ── Section 9: Findings ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 9. Findings &amp; Impression</h3></div>
-<div class="form-section-body">
-<div class="form-group">
-<label class="form-label">Findings &amp; Impression</label>
-<textarea class="form-control" name="findings_impression" rows="4" placeholder="Clinical findings and impression…">{{ a.findings_impression if a else '' }}</textarea>
-</div>
-</div>
-</div>
-{# ── Section 10: Advice ── #}
-<div class="form-section">
-<div class="form-section-header"><h3> 10. Advice Given</h3></div>
-<div class="form-section-body">
-<div class="form-group">
-<label class="form-label">Advice Given</label>
-<textarea class="form-control" name="advice_given" rows="4" placeholder="Advice, referrals, follow-up…">{{ a.advice_given if a else '' }}</textarea>
-</div>
-</div>
-</div>
-{% include 'assessments/_examiner_details.html' %}
-<div class="form-action-bar">
-<div class="autosave-status" id="autosaveStatus">{% if is_edit %}Last saved {{ a.updated_at.strftime('%H:%M') }}{% else %}Unsaved{% endif %}</div>
-<div class="flex gap-3">
-<a href="{{ url_for('assessments.dashboard') }}" class="btn btn-ghost">Cancel</a>
-<button type="submit" name="action" value="draft" class="btn btn-outline"> Save Draft</button>
-<button type="submit" name="action" value="complete" class="btn btn-primary btn-lg"> Complete &amp; Generate Report</button>
-</div>
-</div>
+    action="{% if is_edit %}{{ url_for('assessments.netra_edit', aid=a.id) }}{% else %}{{ url_for('assessments.netra_new') }}{% endif %}">
+    {% include 'assessments/_personal_details.html' %}
+    {# ── Section 2: Eye History ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 2. History Related to Eye</h3>
+        </div>
+        <div class="form-section-body">
+            <div style="display:grid;gap:10px">
+                {% set eye_hist = [
+                ('eye_pain','Do you have any pain in the eyes?'),
+                ('eye_redness','Do you have redness in the eyes?'),
+                ('eye_watering','Do you have watering or discharge from the eyes?'),
+                ('eye_itching','Do you have itching or burning sensation in the eyes?'),
+                ('distant_vision_difficulty','Do you have any difficulty in seeing distant objects?'),
+                ('near_vision_difficulty','Do you have any difficulty in seeing near objects?'),
+                ('double_vision','Do you see double or blurred?'),
+                ('headache_eye','Do you have any headache related to eye problem?'),
+                ('trauma_history','Do you have any history of trauma to the eyes?'),
+                ('spectacles_use','Do you use spectacles / contact lenses?'),
+                ('eye_disease_history','Do you have any history of eye disease in the past?'),
+                ('systemic_illness','Any systemic illness — Diabetes / Hypertension?'),
+                ('family_eye_disease','Any family history of eye disease?'),
+                ] %}
+                {% for fname, flabel in eye_hist %}
+                <div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
+                    <span style="font-size:0.85rem;min-width:360px">{{ flabel }}</span>
+                    <div class="check-group">
+                        {% for v in ['Yes','No'] %}
+                        <label class="check-item"><input type="radio" name="{{ fname }}" value="{{ v }}" {% if a and
+                                a[fname]==v %}checked{% endif %}>{{ v }}</label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="form-group mt-2">
+                    <label class="form-label">Any Other Relevant Medical History</label>
+                    <textarea class="form-control" name="other_eye_history" rows="2"
+                        placeholder="Additional history…">{{ a.other_eye_history if a else '' }}</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+    {# ── Section 3: Visual Function Tests ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 3. Visual Function Tests</h3>
+        </div>
+        <div class="form-section-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+                <div>
+                    <p style="font-weight:600;font-size:0.85rem;margin-bottom:8px">Visual Acuity — Distance (Snellen
+                        Chart)</p>
+                    <div class="form-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <div class="form-group"><label class="form-label">Right Eye (OD)</label><input
+                                class="form-control" name="va_distance_right"
+                                value="{{ a.va_distance_right if a else '' }}" placeholder="e.g. 6/6"></div>
+                        <div class="form-group"><label class="form-label">Left Eye (OS)</label><input
+                                class="form-control" name="va_distance_left"
+                                value="{{ a.va_distance_left if a else '' }}" placeholder="e.g. 6/6"></div>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-weight:600;font-size:0.85rem;margin-bottom:8px">Near Vision (N type)</p>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <div class="form-group"><label class="form-label">Right Eye (OD)</label><input
+                                class="form-control" name="va_near_right" value="{{ a.va_near_right if a else '' }}"
+                                placeholder="e.g. N6"></div>
+                        <div class="form-group"><label class="form-label">Left Eye (OS)</label><input
+                                class="form-control" name="va_near_left" value="{{ a.va_near_left if a else '' }}"
+                                placeholder="e.g. N6"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Colour Vision (Ishihara Chart)</label>
+                    <div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input
+                                type="radio" name="colour_vision" value="{{ v }}" {% if a and a.colour_vision==v
+                                %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Visual Fields (Confrontation Test)</label>
+                    <div class="check-group">{% for v in ['Full in all quadrants','Defect'] %}<label
+                            class="check-item"><input type="radio" name="visual_fields" value="{{ v }}" {% if a and
+                                a.visual_fields==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Visual Field Defect (if any)</label>
+                    <input class="form-control" name="visual_fields_defect"
+                        value="{{ a.visual_fields_defect if a else '' }}" placeholder="Describe defect…">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pupillary Reflex — Direct</label>
+                    <div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input
+                                type="radio" name="pupillary_direct" value="{{ v }}" {% if a and a.pupillary_direct==v
+                                %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pupillary Reflex — Consensual</label>
+                    <div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input
+                                type="radio" name="pupillary_consensual" value="{{ v }}" {% if a and
+                                a.pupillary_consensual==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Accommodation (Near-Far Test)</label>
+                    <div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input
+                                type="radio" name="accommodation" value="{{ v }}" {% if a and a.accommodation==v
+                                %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {# ── Section 4: External Examination ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 4. External Examination</h3>
+        </div>
+        <div class="form-section-body">
+            <div style="display:grid;gap:10px">
+                {% set ext_items = [
+                ('eyebrows','Eyebrows — Shape, symmetry, hair loss'),
+                ('eyelids','Eyelids — Position, swelling, deformity'),
+                ('eyelashes','Eyelashes — Growth, direction, loss'),
+                ('conjunctiva','Conjunctiva — Colour, congestion, pallor, icterus'),
+                ('sclera','Sclera — Colour, icterus, spots'),
+                ('cornea','Cornea — Clarity, transparency'),
+                ('anterior_chamber','Anterior Chamber — Depth, clarity'),
+                ('iris','Iris — Colour, pattern'),
+                ('pupil','Pupil — Size, shape, equality, reaction to light'),
+                ('lens','Lens — Clarity'),
+                ('lacrimal_apparatus','Lacrimal Apparatus — Tears, discharge, lacrimal sac'),
+                ] %}
+                {% for fname, flabel in ext_items %}
+                <div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
+                    <span style="font-size:0.82rem;min-width:360px">{{ flabel }}</span>
+                    <div class="check-group">
+                        {% if fname in ['cornea','lens'] %}
+                        {% set opts = ['Clear','Opacity'] %}
+                        {% else %}
+                        {% set opts = ['Normal','Abnormal'] %}
+                        {% endif %}
+                        {% for v in opts %}<label class="check-item"><input type="radio" name="{{ fname }}"
+                                value="{{ v }}" {% if a and a[fname]==v %}checked{% endif %}>{{ v }}</label>{% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+                {% for fname, flabel in [('nystagmus','Nystagmus'),('squint','Squint (Strabismus)')] %}
+                <div class="flex items-center" style="gap:20px;padding:6px 0;border-bottom:1px solid var(--border)">
+                    <span style="font-size:0.82rem;min-width:360px">{{ flabel }}</span>
+                    <div class="check-group">{% for v in ['Absent','Present'] %}<label class="check-item"><input
+                                type="radio" name="{{ fname }}" value="{{ v }}" {% if a and a[fname]==v %}checked{%
+                                endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {# ── Section 5: Extraocular ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 5. Extraocular Examination</h3>
+        </div>
+        <div class="form-section-body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Extraocular Movements</label>
+                    <div class="check-group">{% for v in ['Full & Painless','Painful','Restricted'] %}<label
+                            class="check-item"><input type="radio" name="extraocular_movements" value="{{ v }}" {% if a
+                                and a.extraocular_movements==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Specify (if Restricted)</label>
+                    <input class="form-control" name="extraocular_specify"
+                        value="{{ a.extraocular_specify if a else '' }}" placeholder="Specify…">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ocular Motility</label>
+                    <div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input
+                                type="radio" name="ocular_motility" value="{{ v }}" {% if a and a.ocular_motility==v
+                                %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Orbital Examination</label>
+                    <div class="check-group">{% for v in ['Normal','Abnormal'] %}<label class="check-item"><input
+                                type="radio" name="orbital_exam" value="{{ v }}" {% if a and a.orbital_exam==v
+                                %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Orbital Specify</label>
+                    <input class="form-control" name="orbital_specify" value="{{ a.orbital_specify if a else '' }}"
+                        placeholder="Specify orbital findings…">
+                </div>
+            </div>
+        </div>
+    </div>
+    {# ── Section 6: Fundus ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 6. Fundus Examination (If Examined)</h3>
+        </div>
+        <div class="form-section-body">
+            <div class="form-grid">
+                {% for fname, flabel in [('optic_disc','Optic Disc'),('macula','Macula'),('retinal_vessels','Retinal
+                Vessels'),('retina','Retina'),('fundus_abnormality','Any Abnormality')] %}
+                <div class="form-group">
+                    <label class="form-label">{{ flabel }}</label>
+                    <input class="form-control" name="{{ fname }}" value="{{ a[fname] if a else '' }}"
+                        placeholder="Describe…">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {# ── Section 7: Ayurvedic Netra Pariksha ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 7. Ayurvedic Netra Pariksha</h3>
+        </div>
+        <div class="form-section-body">
+            <div style="display:grid;gap:10px">
+                {% set netra_params = [
+                ('netra_varna','Netra Varna (Colour)'),
+                ('drishti','Drishti (Vision/Clarity)'),
+                ('akriti','Akriti (Shape of Eye)'),
+                ('cheshta','Cheshta (Movement)'),
+                ('ashru','Ashru (Tears)'),
+                ('abhishyanda','Abhishyanda (Discharge)'),
+                ('raga','Raga (Redness)'),
+                ('shopha','Shopha (Swelling)'),
+                ('vedana','Vedana (Pain)'),
+                ] %}
+                {% for fname, flabel in netra_params %}
+                <div
+                    style="display:grid;grid-template-columns:200px 1fr 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+                    <span style="font-size:0.88rem;font-weight:500">{{ flabel }}</span>
+                    <div class="check-group">{% for v in ['Prakrita','Vikrita'] %}<label class="check-item"><input
+                                type="radio" name="{{ fname }}" value="{{ v }}" {% if a and a[fname]==v %}checked{%
+                                endif %}>{{ v }}</label>{% endfor %}</div>
+                    <input class="form-control" name="{{ fname }}_specify"
+                        value="{{ a[fname+'_specify'] if a else '' }}" placeholder="Specify (if Vikrita)…"
+                        style="height:36px">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {# ── Section 8: Other Tests ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 8. Other Tests (If Required)</h3>
+        </div>
+        <div class="form-section-body">
+            <div class="form-grid">
+                <div class="form-group" style="grid-column:1/-1">
+                    <label class="form-label">Slit Lamp Examination</label>
+                    <input class="form-control" name="slit_lamp" value="{{ a.slit_lamp if a else '' }}"
+                        placeholder="Findings…">
+                </div>
+                <div class="form-group"><label class="form-label">IOP — Right Eye (mmHg)</label><input
+                        class="form-control" name="iop_right" value="{{ a.iop_right if a else '' }}"
+                        placeholder="IOP right…"></div>
+                <div class="form-group"><label class="form-label">IOP — Left Eye (mmHg)</label><input
+                        class="form-control" name="iop_left" value="{{ a.iop_left if a else '' }}"
+                        placeholder="IOP left…"></div>
+                <div class="form-group"><label class="form-label">Tear Film Break Up Time (TBUT)</label><input
+                        class="form-control" name="tbut" value="{{ a.tbut if a else '' }}" placeholder="Seconds…"></div>
+
+                <div class="form-group"><label class="form-label">Any Other Test</label><input class="form-control"
+                        name="other_test" value="{{ a.other_test if a else '' }}" placeholder="Specify…"></div>
+            </div>
+        </div>
+    </div>
+    {# ── Section 9: Findings ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 9. Findings &amp; Impression</h3>
+        </div>
+        <div class="form-section-body">
+            <div class="form-group">
+                <label class="form-label">Findings &amp; Impression</label>
+                <textarea class="form-control" name="findings_impression" rows="4"
+                    placeholder="Clinical findings and impression…">{{ a.findings_impression if a else '' }}</textarea>
+            </div>
+        </div>
+    </div>
+    {# ── Section 10: Advice Given ── #}
+    <div class="form-section">
+        <div class="form-section-header">
+            <h3> 10. Advice Given</h3>
+        </div>
+        <div class="form-section-body">
+            {% set netra_advice_items = [
+            ('advice_eye_hygiene', 'Maintain Proper Eye Hygiene'),
+            ('advice_no_rubbing', 'Do not rub eyes'),
+            ('advice_tarpana_pichhu', 'Regular Netra Tarpana / Netra Pichhu (As Advised)'),
+            ('advice_avoid_sunlight', 'Avoid Excessive Exposure to sunlight'),
+            ('advice_palming_trataka', 'Practice Palming & Trataka'),
+            ('advice_avoid_dim_light', 'Avoid Reading in dim light'),
+            ('advice_adequate_sleep', 'Take Adequate sleep'),
+            ('advice_limit_screen', 'Limit Screen Time'),
+            ('advice_ent_ophthalmology', 'ENT/Ophthalmology consultation if required'),
+            ('advice_balanced_diet', 'Follow Balanced diet (green leafy vegetables, ghee, fruits)'),
+            ('advice_protective_eyewear', 'Use Protective eyewear in sunlight / dust')
+            ] %}
+            <div style="display:grid;gap:10px;margin-bottom:16px">
+                {% for fname, flabel in netra_advice_items %}
+                <label class="check-item" style="border-radius:8px;justify-content:flex-start;padding:8px 14px">
+                    <input type="checkbox" name="{{ fname }}" {% if a and a[fname] %}checked{% endif %}>
+                    &nbsp;{{ flabel }}
+                </label>
+                {% endfor %}
+            </div>
+            <div class="form-group">
+                <label class="form-label">Other Advice</label>
+                <input class="form-control" name="advice_other" value="{{ a.advice_other or a.advice_given or '' }}"
+                    placeholder="Additional advice…">
+            </div>
+        </div>
+    </div>
+    {% include 'assessments/_examiner_details.html' %}
+    <div class="form-action-bar">
+        <div class="autosave-status" id="autosaveStatus">{% if is_edit %}Last saved {{ a.updated_at.strftime('%H:%M')
+            }}{% else %}Unsaved{% endif %}</div>
+        <div class="flex gap-3">
+            <a href="{{ url_for('assessments.dashboard') }}" class="btn btn-ghost">Cancel</a>
+            <button type="submit" name="action" value="draft" class="btn btn-outline"> Save Draft</button>
+            <button type="submit" name="action" value="complete" class="btn btn-primary btn-lg"> Complete &amp; Generate
+                Report</button>
+        </div>
+    </div>
 </form>
 {% endblock %}
-{% block scripts %}{% if is_edit %}<script>window.ASSESSMENT_ID={{ a.id }};window.ASSESSMENT_TYPE='netra';</script>{% endif %}{% endblock %}
+{% block scripts %}{% if is_edit %}
+<script>window.ASSESSMENT_ID = {{ a.id }}; window.ASSESSMENT_TYPE = 'netra';</script>{% endif %}{% endblock %}

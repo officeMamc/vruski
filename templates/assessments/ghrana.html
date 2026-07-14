@@ -57,10 +57,10 @@ placeholder="Additional relevant history…">{{ a.other_history if a else '' }}<
 <div class="form-group">
 <label class="form-label">Prakriti</label>
 <div class="check-group">
-{% for v in ['Vata','Pitta','Kapha','Mixed'] %}
-<label class="check-item"><input type="radio" name="prakriti" value="{{ v }}"
-{% if a and a.prakriti==v %}checked{% endif %}>{{ v }}</label>
-{% endfor %}
+                    {% for v in ['Vata', 'Pitta', 'Kapha', 'Vata + Pitta', 'Vata + Kapha', 'Pitta + Kapha', 'Vata + Pitta + Kapha', 'Mixed'] %}
+                    <label class="check-item"><input type="radio" name="prakriti" value="{{ v }}"
+                            {% if a and a.prakriti==v %}checked{% endif %}>{{ v }}</label>
+                    {% endfor %}
 </div>
 </div>
 <div class="form-group">
@@ -224,7 +224,7 @@ placeholder="Additional relevant history…">{{ a.other_history if a else '' }}<
 </div>
 <div class="form-group">
 <label class="form-label">Dominant Dosha</label>
-<div class="check-group">{% for v in ['Vata','Pitta','Kapha','Mixed'] %}<label class="check-item"><input type="radio" name="dominant_dosha" value="{{ v }}" {% if a and a.dominant_dosha==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+<div class="check-group">{% for v in ['Vata', 'Pitta', 'Kapha', 'Vata + Pitta', 'Vata + Kapha', 'Pitta + Kapha', 'Vata + Pitta + Kapha', 'Mixed'] %}<label class="check-item"><input type="radio" name="dominant_dosha" value="{{ v }}" {% if a and a.dominant_dosha==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
 </div>
 </div>
 </div>

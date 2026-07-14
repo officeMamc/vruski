@@ -1,17 +1,155 @@
-<div class="report-grid">
-<div class="report-field"><span class="report-field-label">VA Right (Distance)</span><span class="report-field-value">{{ a.va_distance_right or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">VA Left (Distance)</span><span class="report-field-value">{{ a.va_distance_left or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Near Vision Right</span><span class="report-field-value">{{ a.va_near_right or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Near Vision Left</span><span class="report-field-value">{{ a.va_near_left or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Colour Vision</span><span class="report-field-value">{{ a.colour_vision or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Pupillary Reflex</span><span class="report-field-value">{{ a.pupillary_direct or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Ocular Motility</span><span class="report-field-value">{{ a.ocular_motility or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">IOP Right</span><span class="report-field-value">{{ a.iop_right or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">IOP Left</span><span class="report-field-value">{{ a.iop_left or '—' }}</span></div>
+{% set a = a %}
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:12px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Medical History
 </div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Eye Pain</span><span class="report-field-value">{{ a.eye_pain or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Eye Redness</span><span class="report-field-value">{{ a.eye_redness or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Watering of Eyes</span><span class="report-field-value">{{ a.eye_watering or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Itching of Eyes</span><span class="report-field-value">{{ a.eye_itching or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Double Vision</span><span class="report-field-value">{{ a.double_vision or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Uses Spectacles</span><span class="report-field-value">{{ a.spectacles_use or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Distant Vision Difficulty</span><span class="report-field-value">{{ a.distant_vision_difficulty or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Near Vision Difficulty</span><span class="report-field-value">{{ a.near_vision_difficulty or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Frequent Headaches</span><span class="report-field-value">{{ a.headache_eye or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Eye Disease History</span><span class="report-field-value">{{ a.eye_disease_history or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Family Eye Disease</span><span class="report-field-value">{{ a.family_eye_disease or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Systemic Illness (HTN/DM)</span><span class="report-field-value">{{ a.systemic_illness or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Eye Trauma History</span><span class="report-field-value">{{ a.trauma_history or 'No' }}</span></div>
+  {% if a.other_eye_history %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other History</span><span class="report-field-value">{{ a.other_eye_history }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Visual Acuity &amp; Refraction
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">VA Right (Distance)</span><span class="report-field-value">{{ a.va_distance_right or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">VA Left (Distance)</span><span class="report-field-value">{{ a.va_distance_left or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Near Vision Right</span><span class="report-field-value">{{ a.va_near_right or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Near Vision Left</span><span class="report-field-value">{{ a.va_near_left or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Colour Vision</span><span class="report-field-value">{{ a.colour_vision or '—' }}</span></div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Anterior Segment Examination (Torch Light)
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Eyebrows</span><span class="report-field-value">{{ a.eyebrows or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Eyelids</span><span class="report-field-value">{{ a.eyelids or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Eyelashes</span><span class="report-field-value">{{ a.eyelashes or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Conjunctiva</span><span class="report-field-value">{{ a.conjunctiva or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Sclera</span><span class="report-field-value">{{ a.sclera or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Cornea</span><span class="report-field-value">{{ a.cornea or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Anterior Chamber</span><span class="report-field-value">{{ a.anterior_chamber or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Iris</span><span class="report-field-value">{{ a.iris or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Pupil</span><span class="report-field-value">{{ a.pupil or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Lens</span><span class="report-field-value">{{ a.lens or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Lacrimal Apparatus</span><span class="report-field-value">{{ a.lacrimal_apparatus or '—' }}</span></div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Extraocular Movements &amp; Reflexes
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Extraocular Movements</span><span class="report-field-value">{{ a.extraocular_movements or '—' }}</span></div>
+  {% if a.extraocular_specify %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Movements Details</span><span class="report-field-value">{{ a.extraocular_specify }}</span></div>
+  {% endif %}
+  <div class="report-field"><span class="report-field-label">Direct Pupillary Reflex</span><span class="report-field-value">{{ a.pupillary_direct or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Consensual Pupillary Reflex</span><span class="report-field-value">{{ a.pupillary_consensual or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Nystagmus</span><span class="report-field-value">{{ a.nystagmus or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Squint (Strabismus)</span><span class="report-field-value">{{ a.squint or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ocular Motility</span><span class="report-field-value">{{ a.ocular_motility or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Accommodation</span><span class="report-field-value">{{ a.accommodation or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Orbital Examination</span><span class="report-field-value">{{ a.orbital_exam or '—' }}</span></div>
+  {% if a.orbital_specify %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Orbital Details</span><span class="report-field-value">{{ a.orbital_specify }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Fundus Examination
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Optic Disc</span><span class="report-field-value">{{ a.optic_disc or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Macula</span><span class="report-field-value">{{ a.macula or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Retinal Vessels</span><span class="report-field-value">{{ a.retinal_vessels or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Retina</span><span class="report-field-value">{{ a.retina or '—' }}</span></div>
+  {% if a.fundus_abnormality %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Abnormality</span><span class="report-field-value">{{ a.fundus_abnormality }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Ayurvedic Netra Pariksha
+</div>
+<div class="report-grid">
+  {% for fname, label in [
+      ('netra_varna','Netra Varna (Colour)'),
+      ('drishti','Drishti (Vision/Clarity)'),
+      ('akriti','Akriti (Shape of Eye)'),
+      ('cheshta','Cheshta (Movement)'),
+      ('ashru','Ashru (Tears)'),
+      ('abhishyanda','Abhishyanda (Discharge)'),
+      ('raga','Raga (Redness)'),
+      ('shopha','Shopha (Swelling)'),
+      ('vedana','Vedana (Pain)')
+  ] %}
+  <div class="report-field"><span class="report-field-label">{{ label }}</span><span class="report-field-value">{{ a[fname] or '—' }}{% if a[fname+'_specify'] %} ({{ a[fname+'_specify'] }}){% endif %}</span></div>
+  {% endfor %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Slit Lamp &amp; Specialized Tests
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">IOP Right (mmHg)</span><span class="report-field-value">{{ a.iop_right or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">IOP Left (mmHg)</span><span class="report-field-value">{{ a.iop_left or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tear Film BUT</span><span class="report-field-value">{{ a.tbut or '—' }}</span></div>
+  {% if a.slit_lamp %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Slit Lamp Exam</span><span class="report-field-value">{{ a.slit_lamp }}</span></div>
+  {% endif %}
+  {% if a.other_test %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other Tests</span><span class="report-field-value">{{ a.other_test }}</span></div>
+  {% endif %}
+</div>
+
 {% if a.findings_impression %}
 <div class="report-field" style="margin-top:8px"><span class="report-field-label">Findings &amp; Impression</span><span class="report-field-value">{{ a.findings_impression }}</span></div>
 {% endif %}
-{% if a.advice_given %}
-<div class="report-field" style="margin-top:6px"><span class="report-field-label">Advice</span><span class="report-field-value">{{ a.advice_given }}</span></div>
+
+{% set advice_list = [
+    ('advice_eye_hygiene', 'Maintain Proper Eye Hygiene'),
+    ('advice_no_rubbing', 'Do not rub eyes'),
+    ('advice_tarpana_pichhu', 'Regular Netra Tarpana / Netra Pichhu (As Advised)'),
+    ('advice_avoid_sunlight', 'Avoid Excessive Exposure to sunlight'),
+    ('advice_palming_trataka', 'Practice Palming & Trataka'),
+    ('advice_avoid_dim_light', 'Avoid Reading in dim light'),
+    ('advice_adequate_sleep', 'Take Adequate sleep'),
+    ('advice_limit_screen', 'Limit Screen Time'),
+    ('advice_ent_ophthalmology', 'ENT/Ophthalmology consultation if required'),
+    ('advice_balanced_diet', 'Follow Balanced diet (green leafy vegetables, ghee, fruits)'),
+    ('advice_protective_eyewear', 'Use Protective eyewear in sunlight / dust')
+] %}
+{% set active_advices = [] %}
+{% for fname, label in advice_list %}
+  {% if a[fname] %}
+    {% set _ = active_advices.append(label) %}
+  {% endif %}
+{% endfor %}
+{% if active_advices or a.advice_other or a.advice_given %}
+<div style="margin-top:14px;border-top:1px dashed var(--border);padding-top:10px">
+  <span class="report-field-label" style="display:block;margin-bottom:6px;font-weight:600">Advice Given:</span>
+  <ul style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--text)">
+    {% for adv in active_advices %}
+      <li>{{ adv }}</li>
+    {% endfor %}
+    {% if a.advice_other or a.advice_given %}
+      <li>{{ a.advice_other or a.advice_given }}</li>
+    {% endif %}
+  </ul>
+</div>
 {% endif %}

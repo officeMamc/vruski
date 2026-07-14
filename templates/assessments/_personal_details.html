@@ -43,6 +43,14 @@ value="{{ patient.age if patient else '' }}" placeholder="Age in years">
 value="{{ patient.village if patient else '' }}" placeholder="Village or locality">
 </div>
 <div class="form-group">
+<label class="form-label">Category</label>
+<select class="form-control" name="patient_category">
+{% for cat in ['Patient','Student','Non-Teaching','Hospital Staff','Teaching'] %}
+<option value="{{ cat }}" {% if patient and patient.category==cat %}selected{% elif not patient and cat=='Patient' %}selected{% endif %}>{{ cat }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="form-group">
 <label class="form-label">Assessment Date</label>
 <input class="form-control" type="date" name="assessment_date"
 value="{{ assessment.assessment_date if assessment else '' }}">

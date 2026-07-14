@@ -1,15 +1,109 @@
-<div class="report-grid">
-<div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Septum</span><span class="report-field-value">{{ a.septum or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Mucosa</span><span class="report-field-value">{{ a.mucosa or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Right Nostril</span><span class="report-field-value">{{ a.right_nostril or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Left Nostril</span><span class="report-field-value">{{ a.left_nostril or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Smell Discrimination</span><span class="report-field-value">{{ a.smell_discrimination or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Odour Identification</span><span class="report-field-value">{{ a.correctly_identified or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
-<div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+{% set a = a %}
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:12px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Medical History
 </div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Altered Smell</span><span class="report-field-value">{{ a.altered_smell or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Loss of Smell</span><span class="report-field-value">{{ a.loss_of_smell or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Reduced Smell</span><span class="report-field-value">{{ a.reduced_smell or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Running Nose</span><span class="report-field-value">{{ a.running_nose or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Nose Bleeding</span><span class="report-field-value">{{ a.nose_bleeding or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Nasal Blockage</span><span class="report-field-value">{{ a.nasal_blockage or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Sinusitis</span><span class="report-field-value">{{ a.sinusitis or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Allergies</span><span class="report-field-value">{{ a.allergy or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Nasal Surgery History</span><span class="report-field-value">{{ a.prev_nasal_surgery or 'No' }}</span></div>
+  {% if a.other_history %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other History</span><span class="report-field-value">{{ a.other_history }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Lifestyle &amp; Habits
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Diet</span><span class="report-field-value">{{ a.diet or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Occupation</span><span class="report-field-value">{{ a.occupation or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dust/Smoke Exposure</span><span class="report-field-value">{{ a.dust_exposure or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Smoking/Tobacco</span><span class="report-field-value">{{ a.smoking or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Chemical Exposure</span><span class="report-field-value">{{ a.chemical_exposure or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Regular Nasal Drops</span><span class="report-field-value">{{ a.nasal_drops_use or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Water Intake</span><span class="report-field-value">{{ a.water_intake or '—' }}</span></div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Ghrana Indriya Examination
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">External Shape &amp; Size</span><span class="report-field-value">{{ a.ext_shape_size or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Deformity</span><span class="report-field-value">{{ a.ext_deformity or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Swelling</span><span class="report-field-value">{{ a.ext_swelling or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Redness</span><span class="report-field-value">{{ a.ext_redness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tenderness</span><span class="report-field-value">{{ a.ext_tenderness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Right Nostril</span><span class="report-field-value">{{ a.right_nostril or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Left Nostril</span><span class="report-field-value">{{ a.left_nostril or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Septum</span><span class="report-field-value">{{ a.septum or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Mucosa</span><span class="report-field-value">{{ a.mucosa or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Discharge</span><span class="report-field-value">{{ a.discharge or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Polyps</span><span class="report-field-value">{{ a.polyps or '—' }}</span></div>
+  {% if a.other_abnormalities %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other Abnormalities</span><span class="report-field-value">{{ a.other_abnormalities }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Smell Identification &amp; Discrimination
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Smell Discrimination</span><span class="report-field-value">{{ a.smell_discrimination or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Odour Identification</span><span class="report-field-value">{{ a.correctly_identified or '—' }}</span></div>
+  {% if a.odour_comments %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Odour Comments</span><span class="report-field-value">{{ a.odour_comments }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Ayurvedic &amp; Final Assessment
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
+  <div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+  {% if a.referral_reason %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Referral Reason</span><span class="report-field-value">{{ a.referral_reason }}</span></div>
+  {% endif %}
+</div>
+
 {% if a.possible_ghrana_vikara %}
 <div class="report-field" style="margin-top:8px"><span class="report-field-label">Possible Vikara</span><span class="report-field-value">{{ a.possible_ghrana_vikara }}</span></div>
+{% endif %}
+
+{% set advice_list = [
+    ('advice_dust_smoke', 'Avoid dust and smoke exposure'),
+    ('advice_no_self_medicate', 'Do not self-medicate with nasal drops'),
+    ('advice_nasal_hygiene', 'Maintain nasal hygiene'),
+    ('advice_nasya', 'Practice Pratimarsha Nasya (if indicated)'),
+    ('advice_dinacharya', 'Follow Dinacharya for Indriya Arogya'),
+    ('advice_yoga', 'Yoga / Pranayama (Anulom Vilom, Bhramari)'),
+    ('advice_ent', 'ENT consultation if required')
+] %}
+{% set active_advices = [] %}
+{% for fname, label in advice_list %}
+  {% if a[fname] %}
+    {% set _ = active_advices.append(label) %}
+  {% endif %}
+{% endfor %}
+{% if active_advices or a.advice_other %}
+<div style="margin-top:14px;border-top:1px dashed var(--border);padding-top:10px">
+  <span class="report-field-label" style="display:block;margin-bottom:6px;font-weight:600">Advice Given:</span>
+  <ul style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--text)">
+    {% for adv in active_advices %}
+      <li>{{ adv }}</li>
+    {% endfor %}
+    {% if a.advice_other %}
+      <li>{{ a.advice_other }}</li>
+    {% endif %}
+  </ul>
+</div>
 {% endif %}

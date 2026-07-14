@@ -120,10 +120,13 @@ def edit_user(user_id):
 @admin_required
 def patients():
     q = request.args.get('q', '').strip()
+    category = request.args.get('category', '').strip()
+    query = Patient.query
     if q:
-        pts = Patient.query.filter(
+        query = query.filter(
             (Patient.phone.contains(q)) | (Patient.name.contains(q))
-        ).order_by(Patient.updated_at.desc()).all()
-    else:
-        pts = Patient.query.order_by(Patient.updated_at.desc()).all()
-    return render_template('admin/patients.html', patients=pts, q=q)
+        )
+    if category:
+        query = query.filter(Patient.category == category)
+    pts = query.order_by(Patient.updated_at.desc()).all()
+    return render_template('admin/patients.html', patients=pts, q=q, category=category)

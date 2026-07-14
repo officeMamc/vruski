@@ -56,7 +56,7 @@ action="{% if is_edit %}{{ url_for('assessments.karna_edit', aid=a.id) }}{% else
 <div class="form-grid">
 <div class="form-group">
 <label class="form-label">Prakriti</label>
-<div class="check-group">{% for v in ['Vata','Pitta','Kapha','Mixed'] %}<label class="check-item"><input type="radio" name="prakriti" value="{{ v }}" {% if a and a.prakriti==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
+<div class="check-group">{% for v in ['Vata', 'Pitta', 'Kapha', 'Vata + Pitta', 'Vata + Kapha', 'Pitta + Kapha', 'Vata + Pitta + Kapha', 'Mixed'] %}<label class="check-item"><input type="radio" name="prakriti" value="{{ v }}" {% if a and a.prakriti==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div>
 </div>
 <div class="form-group">
 <label class="form-label">Occupation</label>
@@ -188,7 +188,7 @@ action="{% if is_edit %}{{ url_for('assessments.karna_edit', aid=a.id) }}{% else
 <div class="form-group"><label class="form-label">Skin</label><div class="check-group">{% for v in ['Dry','Normal','Oily'] %}<label class="check-item"><input type="radio" name="ear_skin" value="{{ v }}" {% if a and a.ear_skin==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
 <div class="form-group"><label class="form-label">Colour</label><div class="check-group">{% for v in ['Pale','Reddish','Normal'] %}<label class="check-item"><input type="radio" name="ear_colour" value="{{ v }}" {% if a and a.ear_colour==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
 <div class="form-group"><label class="form-label">Lobe (Karna-pali)</label><div class="check-group">{% for v in ['Attached','Free','Thick','Thin'] %}<label class="check-item"><input type="radio" name="lobe_type" value="{{ v }}" {% if a and a.lobe_type==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
-<div class="form-group"><label class="form-label">Dominant Dosha</label><div class="check-group">{% for v in ['Vata','Pitta','Kapha','Mixed'] %}<label class="check-item"><input type="radio" name="dominant_dosha_karna" value="{{ v }}" {% if a and a.dominant_dosha_karna==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
+<div class="form-group"><label class="form-label">Dominant Dosha</label><div class="check-group">{% for v in ['Vata', 'Pitta', 'Kapha', 'Vata + Pitta', 'Vata + Kapha', 'Pitta + Kapha', 'Vata + Pitta + Kapha', 'Mixed'] %}<label class="check-item"><input type="radio" name="dominant_dosha_karna" value="{{ v }}" {% if a and a.dominant_dosha_karna==v %}checked{% endif %}>{{ v }}</label>{% endfor %}</div></div>
 </div>
 </div>
 </div>

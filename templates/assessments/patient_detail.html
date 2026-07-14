@@ -12,6 +12,7 @@
 <div class="form-grid">
 <div><span class="form-label">Name</span><p class="font-bold">{{ patient.name or '—' }}</p></div>
 <div><span class="form-label">Phone (Primary ID)</span><p> {{ patient.phone }}</p></div>
+<div><span class="form-label">Category</span><p><span class="badge" style="background:var(--surface-2);color:var(--text);font-weight:600">{{ patient.category or 'Patient' }}</span></p></div>
 <div><span class="form-label">Age</span><p>{{ patient.age or '—' }}</p></div>
 <div><span class="form-label">Sex</span><p>{{ patient.sex or '—' }}</p></div>
 <div><span class="form-label">Village</span><p>{{ patient.village or '—' }}</p></div>

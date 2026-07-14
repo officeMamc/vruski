@@ -65,7 +65,7 @@ placeholder="Any other relevant information…">{{ a.hist_other_relevant if a el
 <div class="form-group">
 <label class="form-label">Prakriti</label>
 <div class="check-group">
-{% for opt in ['Vata','Pitta','Kapha','Mixed'] %}
+{% for opt in ['Vata', 'Pitta', 'Kapha', 'Vata + Pitta', 'Vata + Kapha', 'Pitta + Kapha', 'Vata + Pitta + Kapha', 'Mixed'] %}
 <label class="check-item">
 <input type="radio" name="prakriti" value="{{ opt }}"
 {% if a and a.prakriti==opt %}checked{% endif %}>{{ opt }}
@@ -149,9 +149,10 @@ value="{{ a.water_intake if a else '' }}" placeholder="Litres/day…">
 <div class="form-group">
 <label class="form-label">Texture</label>
 <div class="check-group">
+{% set tex_vals = (a.texture or '').split(',') if a else [] %}
 {% for v in ['Smooth','Rough','Thick','Thin'] %}
-<label class="check-item"><input type="radio" name="texture" value="{{ v }}"
-{% if a and a.texture==v %}checked{% endif %}>{{ v }}</label>
+<label class="check-item"><input type="checkbox" name="texture" value="{{ v }}"
+{% if v in tex_vals %}checked{% endif %}>{{ v }}</label>
 {% endfor %}
 </div>
 </div>
@@ -341,6 +342,10 @@ placeholder="Possible skin conditions…">{{ a.possible_twacha_vikara if a else 
 &nbsp;{{ flabel }}
 </label>
 {% endfor %}
+</div>
+<div class="form-group" style="margin-top:14px">
+<label class="form-label">Other Advice</label>
+<input class="form-control" name="advice_other" value="{{ a.advice_other if a else '' }}" placeholder="Additional advice…">
 </div>
 </div>
 </div>

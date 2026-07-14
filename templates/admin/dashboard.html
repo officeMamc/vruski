@@ -67,8 +67,15 @@
 <div class="stat-label">Netra (Eye)</div>
 </div>
 </div>
+<div class="stat-card">
+<div class="stat-icon" style="background:#fef3c7"></div>
+<div>
+<div class="stat-value">{{ stats.jihva }}</div>
+<div class="stat-label">Jihva (Tongue)</div>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
 <!-- Recent Patients -->
 <div class="card">
 <div class="card-header">
@@ -116,6 +123,23 @@
 </span>
 </div>
 {% endfor %}
+</div>
+</div>
+</div>
+
+<!-- Data Export Panel -->
+<div class="card">
+<div class="card-header">
+<h3> Excel Data Export for Research &amp; Analysis</h3>
+</div>
+<div class="card-body" style="padding:20px">
+<p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px">Export complete, anonymized datasets for each assessment category in CSV/Excel format.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px">
+<a href="{{ url_for('reports.export_assessments', atype='netra') }}" class="btn btn-outline" style="justify-content:center;text-decoration:none">👁 Netra (Eye) Data</a>
+<a href="{{ url_for('reports.export_assessments', atype='twacha') }}" class="btn btn-outline" style="justify-content:center;text-decoration:none">✋ Twacha (Skin) Data</a>
+<a href="{{ url_for('reports.export_assessments', atype='ghrana') }}" class="btn btn-outline" style="justify-content:center;text-decoration:none">👃 Ghrana (Nose) Data</a>
+<a href="{{ url_for('reports.export_assessments', atype='karna') }}" class="btn btn-outline" style="justify-content:center;text-decoration:none">👂 Karna (Ear) Data</a>
+<a href="{{ url_for('reports.export_assessments', atype='jihva') }}" class="btn btn-outline" style="justify-content:center;text-decoration:none">👅 Jihva (Tongue) Data</a>
 </div>
 </div>
 </div>

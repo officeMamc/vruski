@@ -1,18 +1,99 @@
 {% set a = a %}
-<div class="report-grid">
-<div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Skin Type</span><span class="report-field-value">{{ a.skin_type_twacha or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Colour</span><span class="report-field-value">{{ a.colour or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Moisture</span><span class="report-field-value">{{ a.moisture or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Texture</span><span class="report-field-value">{{ a.texture or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Temperature</span><span class="report-field-value">{{ a.temperature_exam or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Lesions</span><span class="report-field-value">{{ a.lesions or 'None' }}</span></div>
-<div class="report-field"><span class="report-field-label">Scaling</span><span class="report-field-value">{{ a.scaling or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Edema</span><span class="report-field-value">{{ a.edema or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Lustre (Prabha)</span><span class="report-field-value">{{ a.lustre or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Dosha Involvement</span><span class="report-field-value">{{ a.dosha_involvement or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:12px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Medical History
 </div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">History of Skin Disease</span><span class="report-field-value">{{ a.hist_skin_disease or 'No' }}</span></div>
+  {% if a.hist_skin_disease_details %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Disease Details</span><span class="report-field-value">{{ a.hist_skin_disease_details }}</span></div>
+  {% endif %}
+  <div class="report-field"><span class="report-field-label">Skin Infection</span><span class="report-field-value">{{ a.hist_skin_infection or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Allergies</span><span class="report-field-value">{{ a.hist_allergy or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Family History</span><span class="report-field-value">{{ a.hist_family_skin_disease or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Itching</span><span class="report-field-value">{{ a.hist_itching or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Previous Treatment</span><span class="report-field-value">{{ a.hist_prev_treatment or 'No' }}</span></div>
+  {% if a.hist_other_relevant %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other History</span><span class="report-field-value">{{ a.hist_other_relevant }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Lifestyle &amp; Habits
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Diet</span><span class="report-field-value">{{ a.diet or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Occupation</span><span class="report-field-value">{{ a.occupation or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Exposure to Sunlight</span><span class="report-field-value">{{ a.sunlight_exposure or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Water Intake</span><span class="report-field-value">{{ a.water_intake or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Bathing Habits</span><span class="report-field-value">{{ a.bathing_habits or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Chemical Exposure</span><span class="report-field-value">{{ a.chemical_exposure or '—' }}</span></div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Twacha Indriya Examination
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Skin Type</span><span class="report-field-value">{{ a.skin_type_twacha or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Colour</span><span class="report-field-value">{{ a.colour or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Moisture</span><span class="report-field-value">{{ a.moisture or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Texture</span><span class="report-field-value">{{ a.texture or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Temperature</span><span class="report-field-value">{{ a.temperature_exam or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Lustre (Prabha)</span><span class="report-field-value">{{ a.lustre or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Complexion (Varna)</span><span class="report-field-value">{{ a.complexion_varna or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Lesions</span><span class="report-field-value">{{ a.lesions or 'None' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Edema</span><span class="report-field-value">{{ a.edema or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Scaling</span><span class="report-field-value">{{ a.scaling or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Rash</span><span class="report-field-value">{{ a.rash or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tenderness</span><span class="report-field-value">{{ a.tenderness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Oiliness</span><span class="report-field-value">{{ a.oiliness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dryness</span><span class="report-field-value">{{ a.dryness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Roughness</span><span class="report-field-value">{{ a.roughness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Softness</span><span class="report-field-value">{{ a.softness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Elasticity</span><span class="report-field-value">{{ a.elasticity or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Skin Turgor</span><span class="report-field-value">{{ a.skin_turgor or '—' }}</span></div>
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Lesion Distribution</span><span class="report-field-value">{{ a.distribution or '—' }}</span></div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Ayurvedic &amp; Final Assessment
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dosha Involvement</span><span class="report-field-value">{{ a.dosha_involvement or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dushya</span><span class="report-field-value">{{ a.dushya or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+</div>
+
 {% if a.possible_twacha_vikara %}
 <div class="report-field" style="margin-top:8px"><span class="report-field-label">Possible Vikara</span><span class="report-field-value">{{ a.possible_twacha_vikara }}</span></div>
+{% endif %}
+
+{% set advice_list = [
+    ('advice_personal_hygiene', 'Maintain personal hygiene'),
+    ('advice_dinacharya', 'Follow Dinacharya & Ritucharya'),
+    ('advice_balanced_diet', 'Take a balanced diet'),
+    ('advice_sun_exposure', 'Avoid excessive sun exposure'),
+    ('advice_drink_water', 'Drink adequate water'),
+    ('advice_ayurvedic_treatment', 'Ayurvedic treatment if required'),
+    ('advice_dermatology', 'Dermatology consultation if required')
+] %}
+{% set active_advices = [] %}
+{% for fname, label in advice_list %}
+  {% if a[fname] %}
+    {% set _ = active_advices.append(label) %}
+  {% endif %}
+{% endfor %}
+{% if active_advices or a.advice_other %}
+<div style="margin-top:14px;border-top:1px dashed var(--border);padding-top:10px">
+  <span class="report-field-label" style="display:block;margin-bottom:6px;font-weight:600">Advice Given:</span>
+  <ul style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--text)">
+    {% for adv in active_advices %}
+      <li>{{ adv }}</li>
+    {% endfor %}
+    {% if a.advice_other %}
+      <li>{{ a.advice_other }}</li>
+    {% endif %}
+  </ul>
+</div>
 {% endif %}

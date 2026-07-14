@@ -4,22 +4,31 @@
 {% block breadcrumb %}<a href="{{ url_for('admin.dashboard') }}">Admin</a> › Patients{% endblock %}
 {% block content %}
 <div class="card">
-<div class="card-header">
+<div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
 <h3> Patient Registry ({{ patients|length }})</h3>
-<form method="GET" style="display:flex;gap:8px">
-<div class="search-bar" style="width:280px">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<form method="GET" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0">
+<div class="search-bar" style="width:240px">
 <span class="search-icon"></span>
 <input type="text" name="q" value="{{ q }}" placeholder="Search name or phone…">
 </div>
-<button class="btn btn-primary btn-sm">Search</button>
-{% if q %}<a href="{{ url_for('admin.patients') }}" class="btn btn-ghost btn-sm">Clear</a>{% endif %}
+<select name="category" class="form-control" style="width:160px;height:38px;padding:0 10px;border-radius:var(--radius);border:1px solid var(--border)">
+<option value="">All Categories</option>
+{% for cat in ['Patient','Student','Non-Teaching','Hospital Staff','Teaching'] %}
+<option value="{{ cat }}" {% if category==cat %}selected{% endif %}>{{ cat }}</option>
+{% endfor %}
+</select>
+<button class="btn btn-primary btn-sm">Filter</button>
+{% if q or category %}<a href="{{ url_for('admin.patients') }}" class="btn btn-ghost btn-sm">Clear</a>{% endif %}
 </form>
+<a href="{{ url_for('reports.export_patients') }}" class="btn btn-accent btn-sm">📁 Export Excel</a>
+</div>
 </div>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr>
-<th>Name</th><th>Phone</th><th>Age/Sex</th><th>Village</th>
+<th>Name</th><th>Phone</th><th>Category</th><th>Age/Sex</th><th>Village</th>
 <th>Assessments</th><th>Last Updated</th><th>Actions</th>
 </tr>
 </thead>
@@ -29,6 +38,7 @@
 <tr>
 <td class="font-bold">{{ p.name or '—' }}</td>
 <td> {{ p.phone }}</td>
+<td><span class="badge" style="background:var(--surface-2);color:var(--text);font-weight:600;font-size:0.78rem">{{ p.category or 'Patient' }}</span></td>
 <td style="color:var(--text-muted)">{{ p.age or '—' }} / {{ p.sex or '—' }}</td>
 <td style="color:var(--text-muted)">{{ p.village or '—' }}</td>
 <td><span class="badge badge-complete">{{ count }}</span></td>
@@ -41,7 +51,7 @@
 </td>
 </tr>
 {% else %}
-<tr><td colspan="7" class="text-center text-muted" style="padding:40px">No patients found.</td></tr>
+<tr><td colspan="8" class="text-center text-muted" style="padding:40px">No patients found.</td></tr>
 {% endfor %}
 </tbody>
 </table>

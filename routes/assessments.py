@@ -82,6 +82,7 @@ def patient_register():
             age=request.form.get('age', '').strip() or None,
             sex=request.form.get('sex', '').strip() or None,
             village=request.form.get('village', '').strip() or None,
+            category=request.form.get('category', '').strip() or 'Patient',
         )
         db.session.add(patient)
         db.session.commit()
@@ -253,7 +254,8 @@ def _get_or_create_patient(phone, form_data):
         patient = Patient(phone=phone)
         db.session.add(patient)
     for field, key in [('name', 'patient_name'), ('age', 'patient_age'),
-                       ('sex', 'patient_sex'), ('village', 'patient_village')]:
+                       ('sex', 'patient_sex'), ('village', 'patient_village'),
+                       ('category', 'patient_category')]:
         val = form_data.get(key, '').strip()
         if val:
             setattr(patient, field, val)
@@ -294,7 +296,7 @@ def _save_assessment(atype, existing):
         return redirect(url_for('assessments.patient_hub', phone=phone))
 
 
-MULTI_FIELDS = {'colour', 'lesions', 'dosha_involvement', 'jihva_colour', 'jihva_coating', 'interpretation'}
+MULTI_FIELDS = {'colour', 'lesions', 'dosha_involvement', 'jihva_colour', 'jihva_coating', 'interpretation', 'texture'}
 
 
 def _apply_fields(obj, data):

@@ -4,6 +4,7 @@
 {% block breadcrumb %}<a href="{{ url_for('assessments.dashboard') }}">Dashboard</a> › <a href="{{ url_for('assessments.patient_detail', phone=patient.phone) }}">{{ patient.name }}</a> › Report{% endblock %}
 {% block topbar_actions %}
 <button onclick="window.print()" class="btn btn-accent"> Print</button>
+<a href="{{ url_for('reports.assessment_report_pdf', atype=a.assessment_type, aid=a.id) }}" class="btn btn-outline btn-sm no-print" target="_blank"> Download PDF</a>
 <a href="{{ url_for('reports.patient_report', phone=patient.phone) }}" class="btn btn-outline btn-sm no-print">Full Report</a>
 <a href="{{ url_for('assessments.' + a.assessment_type + '_edit', aid=a.id) }}" class="btn btn-ghost btn-sm no-print"> Edit</a>
 {% endblock %}

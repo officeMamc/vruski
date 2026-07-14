@@ -1,14 +1,148 @@
-<div class="report-grid">
-<div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha_karna or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Cerumen</span><span class="report-field-value">{{ a.cerumen or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Canal Appearance</span><span class="report-field-value">{{ a.canal_appearance or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Rinne Right</span><span class="report-field-value">{{ a.rinne_right_result or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Rinne Left</span><span class="report-field-value">{{ a.rinne_left_result or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Weber</span><span class="report-field-value">{{ a.weber_result or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
-<div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+{% set a = a %}
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:12px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Medical History
 </div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Ear Pain</span><span class="report-field-value">{{ a.ear_pain or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ear Discharge</span><span class="report-field-value">{{ a.ear_discharge or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tinnitus</span><span class="report-field-value">{{ a.tinnitus or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Vertigo</span><span class="report-field-value">{{ a.vertigo or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Hearing Difficulty</span><span class="report-field-value">{{ a.hearing_difficulty or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Uses Hearing Aid</span><span class="report-field-value">{{ a.hearing_aid or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ear Infection History</span><span class="report-field-value">{{ a.prev_ear_infection or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ear Surgery History</span><span class="report-field-value">{{ a.prev_ear_surgery or 'No' }}</span></div>
+  {% if a.surgery_type %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Surgery Details</span><span class="report-field-value">{{ a.surgery_type }}</span></div>
+  {% endif %}
+  {% if a.other_history %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other History</span><span class="report-field-value">{{ a.other_history }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Lifestyle &amp; Habits
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Diet</span><span class="report-field-value">{{ a.diet or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Occupation</span><span class="report-field-value">{{ a.occupation or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ear Cleaning Habit</span><span class="report-field-value">{{ a.ear_cleaning_habit or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Earphone Use</span><span class="report-field-value">{{ a.earphone_use or '—' }}</span></div>
+  {% if a.earphone_duration %}
+  <div class="report-field"><span class="report-field-label">Earphone Duration</span><span class="report-field-value">{{ a.earphone_duration }}</span></div>
+  {% endif %}
+  <div class="report-field"><span class="report-field-label">Loud Noise Exposure</span><span class="report-field-value">{{ a.loud_noise_exposure or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Swimming Habit</span><span class="report-field-value">{{ a.swimming_habit or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Smoking/Tobacco</span><span class="report-field-value">{{ a.smoking or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Water Intake</span><span class="report-field-value">{{ a.water_intake or '—' }}</span></div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Karna Indriya &amp; Otoscopic Examination
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Ear Size</span><span class="report-field-value">{{ a.ear_size or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ear Structure</span><span class="report-field-value">{{ a.ear_structure or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ear Skin</span><span class="report-field-value">{{ a.ear_skin or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ear Colour</span><span class="report-field-value">{{ a.ear_colour or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Lobe (Karna-pali)</span><span class="report-field-value">{{ a.lobe_type or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Pinna Shape &amp; Size</span><span class="report-field-value">{{ a.pinna_shape_size or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Pinna Redness</span><span class="report-field-value">{{ a.pinna_redness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Pinna Swelling</span><span class="report-field-value">{{ a.pinna_swelling or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Pinna Tenderness</span><span class="report-field-value">{{ a.pinna_tenderness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Pinna Discharge</span><span class="report-field-value">{{ a.pinna_discharge or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Canal Appearance</span><span class="report-field-value">{{ a.canal_appearance or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Canal Discharge</span><span class="report-field-value">{{ a.canal_discharge or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Cerumen</span><span class="report-field-value">{{ a.cerumen or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Foreign Body</span><span class="report-field-value">{{ a.foreign_body or '—' }}</span></div>
+  {% if a.pinna_other %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Pinna Other Findings</span><span class="report-field-value">{{ a.pinna_other }}</span></div>
+  {% endif %}
+  {% if a.canal_other %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Canal Other Findings</span><span class="report-field-value">{{ a.canal_other }}</span></div>
+  {% endif %}
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Hearing Assessment (Tuning Fork Tests)
+</div>
+<div class="report-grid">
+  <div class="report-field" style="grid-column: 1/-1">
+    <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+      <thead>
+        <tr style="border-bottom: 1px solid var(--border)">
+          <th style="text-align:left;padding:4px">Test</th>
+          <th style="text-align:left;padding:4px">Right Ear</th>
+          <th style="text-align:left;padding:4px">Left Ear</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid var(--border)">
+          <td style="padding:4px">Rinne AC</td>
+          <td style="padding:4px">{{ a.rinne_right_ac or '—' }}</td>
+          <td style="padding:4px">{{ a.rinne_left_ac or '—' }}</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border)">
+          <td style="padding:4px">Rinne BC</td>
+          <td style="padding:4px">{{ a.rinne_right_bc or '—' }}</td>
+          <td style="padding:4px">{{ a.rinne_left_bc or '—' }}</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border)">
+          <td style="padding:4px">Rinne Result</td>
+          <td style="padding:4px"><strong>{{ a.rinne_right_result or '—' }}</strong></td>
+          <td style="padding:4px"><strong>{{ a.rinne_left_result or '—' }}</strong></td>
+        </tr>
+        <tr>
+          <td style="padding:4px">Weber Result</td>
+          <td colspan="2" style="padding:4px"><strong>{{ a.weber_result or '—' }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Ayurvedic &amp; Final Assessment
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha_karna or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
+  <div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+  {% if a.referral_reason %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Referral Reason</span><span class="report-field-value">{{ a.referral_reason }}</span></div>
+  {% endif %}
+</div>
+
 {% if a.possible_karna_vikara %}
 <div class="report-field" style="margin-top:8px"><span class="report-field-label">Possible Vikara</span><span class="report-field-value">{{ a.possible_karna_vikara }}</span></div>
+{% endif %}
+
+{% set advice_list = [
+    ('advice_ear_hygiene', 'Maintain ear hygiene'),
+    ('advice_no_objects', 'Do not insert sharp/foreign objects'),
+    ('advice_no_self_medicate', 'Do not self-medicate with ear drops'),
+    ('advice_noise', 'Avoid loud noise exposure & earphone overuse'),
+    ('advice_dinacharya', 'Follow Dinacharya for Shravana Indriya'),
+    ('advice_yoga', 'Practice Yoga / Pranayama'),
+    ('advice_ent', 'ENT consultation if required')
+] %}
+{% set active_advices = [] %}
+{% for fname, label in advice_list %}
+  {% if a[fname] %}
+    {% set _ = active_advices.append(label) %}
+  {% endif %}
+{% endfor %}
+{% if active_advices or a.advice_other %}
+<div style="margin-top:14px;border-top:1px dashed var(--border);padding-top:10px">
+  <span class="report-field-label" style="display:block;margin-bottom:6px;font-weight:600">Advice Given:</span>
+  <ul style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--text)">
+    {% for adv in active_advices %}
+      <li>{{ adv }}</li>
+    {% endfor %}
+    {% if a.advice_other %}
+      <li>{{ a.advice_other }}</li>
+    {% endif %}
+  </ul>
+</div>
 {% endif %}

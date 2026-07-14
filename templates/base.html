@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% block title %}Ayurgrama 3.0{% endblock %} — Mahaganapati AMC</title>
 <meta name="description" content="Ayurgrama 3.0 Indriya Arogya Abhiyana — Survey Management System, Mahaganapati Ayurvedic Medical College and Hospital, Dharwad">
+{% if is_pdf %}
+<style>
+{{ css_content | safe }}
+</style>
+{% else %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endif %}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
 {% block head %}{% endblock %}
 </head>
 <body>
-<div class="app-wrapper">
+<div class="app-wrapper" {% if is_pdf %}style="display:block"{% endif %}>
 <!-- ── SIDEBAR ── -->
+{% if not is_pdf %}
 <aside class="sidebar" id="sidebar">
 <div class="sidebar-brand">
 <div class="brand-logo">
@@ -67,9 +74,11 @@
 </a>
 </div>
 </aside>
+{% endif %}
 <!-- ── MAIN CONTENT ── -->
-<div class="main-content">
+<div class="main-content" {% if is_pdf %}style="margin-left:0;padding:0"{% endif %}>
 <!-- Topbar -->
+{% if not is_pdf %}
 <header class="topbar">
 <div class="flex items-center gap-3">
 <button class="btn btn-ghost btn-icon" id="sidebarToggle" style="display:none" aria-label="Toggle sidebar"></button>
@@ -82,6 +91,7 @@
 {% block topbar_actions %}{% endblock %}
 </div>
 </header>
+{% endif %}
 <!-- Flash messages -->
 <div class="flash-container">
 {% with messages = get_flashed_messages(with_categories=true) %}
@@ -100,7 +110,9 @@
 </main>
 </div>
 </div>
+{% if not is_pdf %}
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endif %}
 {% block scripts %}{% endblock %}
 </body>
 </html>

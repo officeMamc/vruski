@@ -1,24 +1,124 @@
+{% set a = a %}
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:12px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Medical History
+</div>
 <div class="report-grid">
-<div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Size</span><span class="report-field-value">{{ a.jihva_size or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Movement</span><span class="report-field-value">{{ a.jihva_movement or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Moisture</span><span class="report-field-value">{{ a.jihva_moisture or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Colour</span><span class="report-field-value">{{ a.jihva_colour or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Coating</span><span class="report-field-value">{{ a.jihva_coating or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Distribution</span><span class="report-field-value">{{ a.coating_distribution or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Papillae</span><span class="report-field-value">{{ a.papillae or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha_jihva or '—' }}</span></div>
-<div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
-<div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+  <div class="report-field"><span class="report-field-label">Pain in Tongue</span><span class="report-field-value">{{ a.pain_tongue or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Burning Sensation</span><span class="report-field-value">{{ a.burning_sensation or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tongue Ulcers</span><span class="report-field-value">{{ a.tongue_ulcer or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Taste Difficulty</span><span class="report-field-value">{{ a.difficulty_taste or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Loss of Taste</span><span class="report-field-value">{{ a.loss_of_taste or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Speech Difficulty</span><span class="report-field-value">{{ a.difficulty_speech or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Swallowing Difficulty</span><span class="report-field-value">{{ a.difficulty_swallowing or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dry Mouth</span><span class="report-field-value">{{ a.dry_mouth or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Bad Breath</span><span class="report-field-value">{{ a.bad_breath or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Excess Salivation</span><span class="report-field-value">{{ a.excess_salivation or 'No' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Oral Surgery History</span><span class="report-field-value">{{ a.prev_oral_surgery or 'No' }}</span></div>
+  {% if a.other_history %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other History</span><span class="report-field-value">{{ a.other_history }}</span></div>
+  {% endif %}
 </div>
-<div style="margin-top:10px;background:var(--surface-2);border-radius:8px;padding:12px">
-<p style="font-size:0.82rem;font-weight:600;margin-bottom:8px">Taste Assessment</p>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-{% for label, val in [('Sweet', a.taste_sweet),('Sour', a.taste_sour),('Salty', a.taste_salty),('Bitter', a.taste_bitter),('Astringent', a.taste_astringent),('Pungent', a.taste_pungent)] %}
-<div style="font-size:0.8rem"><span style="color:var(--text-muted)">{{ label }}: </span><strong>{{ val or '—' }}</strong></div>
-{% endfor %}
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Lifestyle &amp; Habits
 </div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Diet</span><span class="report-field-value">{{ a.diet or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Occupation</span><span class="report-field-value">{{ a.occupation or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Brushing Frequency</span><span class="report-field-value">{{ a.brushing_frequency or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tongue Cleaning Habit</span><span class="report-field-value">{{ a.tongue_cleaning_habit or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Smoking/Tobacco</span><span class="report-field-value">{{ a.smoking_tobacco or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Alcohol Use</span><span class="report-field-value">{{ a.alcohol_use or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tea/Coffee Intake</span><span class="report-field-value">{{ a.tea_coffee or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Spicy Food Frequency</span><span class="report-field-value">{{ a.spicy_food_intake or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Water Intake</span><span class="report-field-value">{{ a.water_intake or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Oral Hygiene Habit</span><span class="report-field-value">{{ a.oral_hygiene or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">History of Diabetes</span><span class="report-field-value">{{ a.diabetes or '—' }}</span></div>
 </div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Jihva Indriya Examination
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Size</span><span class="report-field-value">{{ a.jihva_size or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Shape</span><span class="report-field-value">{{ a.jihva_shape or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Colour</span><span class="report-field-value">{{ a.jihva_colour or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Moisture</span><span class="report-field-value">{{ a.jihva_moisture or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Movement</span><span class="report-field-value">{{ a.jihva_movement or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Tenderness</span><span class="report-field-value">{{ a.jihva_tenderness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Papillae</span><span class="report-field-value">{{ a.papillae or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Coating</span><span class="report-field-value">{{ a.jihva_coating or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Coating Distribution</span><span class="report-field-value">{{ a.coating_distribution or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Ulcers</span><span class="report-field-value">{{ a.ulcer or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Cracks</span><span class="report-field-value">{{ a.cracks or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Fissures</span><span class="report-field-value">{{ a.fissures or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Indentations</span><span class="report-field-value">{{ a.indentations or '—' }}</span></div>
+  {% if a.surface_other %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other Surface Findings</span><span class="report-field-value">{{ a.surface_other }}</span></div>
+  {% endif %}
+  {% if a.colour_other %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Other Colour Findings</span><span class="report-field-value">{{ a.colour_other }}</span></div>
+  {% endif %}
+</div>
+
+<div style="margin-top:14px;background:var(--surface-2);border-radius:8px;padding:12px">
+  <p style="font-size:0.82rem;font-weight:600;margin-bottom:8px">Taste Assessment</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+    {% for label, val in [('Sweet', a.taste_sweet),('Sour', a.taste_sour),('Salty', a.taste_salty),('Bitter', a.taste_bitter),('Astringent', a.taste_astringent),('Pungent', a.taste_pungent)] %}
+    <div style="font-size:0.8rem"><span style="color:var(--text-muted)">{{ label }}: </span><strong>{{ val or '—' }}</strong></div>
+    {% endfor %}
+  </div>
+</div>
+
+<div style="font-weight:700;font-size:0.95rem;margin-top:16px;margin-bottom:6px;color:var(--primary);border-bottom:2px solid var(--border);padding-bottom:2px">
+  Ayurvedic &amp; Final Assessment
+</div>
+<div class="report-grid">
+  <div class="report-field"><span class="report-field-label">Prakriti</span><span class="report-field-value">{{ a.prakriti or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Dominant Dosha</span><span class="report-field-value">{{ a.dominant_dosha_jihva or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Prakriti Colour</span><span class="report-field-value">{{ a.prakriti_colour or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Prakriti Texture</span><span class="report-field-value">{{ a.prakriti_texture or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Prakriti Thickness</span><span class="report-field-value">{{ a.prakriti_thickness or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Prakriti Coating</span><span class="report-field-value">{{ a.prakriti_coating or '—' }}</span></div>
+  <div class="report-field"><span class="report-field-label">Interpretation</span><span class="report-field-value"><strong>{{ a.interpretation or '—' }}</strong></span></div>
+  <div class="report-field"><span class="report-field-label">Final Assessment</span><span class="report-field-value"><strong>{{ a.final_assessment or '—' }}</strong></span></div>
+  {% if a.referral_reason %}
+  <div class="report-field" style="grid-column: 1/-1"><span class="report-field-label">Referral Reason</span><span class="report-field-value">{{ a.referral_reason }}</span></div>
+  {% endif %}
+</div>
+
 {% if a.possible_jihva_vikara %}
 <div class="report-field" style="margin-top:8px"><span class="report-field-label">Possible Vikara</span><span class="report-field-value">{{ a.possible_jihva_vikara }}</span></div>
+{% endif %}
+
+{% set advice_list = [
+    ('advice_clean_tongue', 'Clean tongue regularly'),
+    ('advice_oral_hygiene', 'Maintain proper oral hygiene'),
+    ('advice_avoid_spicy', 'Avoid excessively hot and spicy food'),
+    ('advice_avoid_tobacco', 'Avoid tobacco, betel nut, and alcohol'),
+    ('advice_balanced_diet', 'Follow a balanced diet (ghee, fruits, green vegetables)'),
+    ('advice_drink_water', 'Drink adequate water'),
+    ('advice_dinacharya', 'Follow Dinacharya (Gandusha / Kaval)'),
+    ('advice_yoga', 'Practice Yoga / Pranayama'),
+    ('advice_dental_ent', 'Dental / ENT consultation if required')
+] %}
+{% set active_advices = [] %}
+{% for fname, label in advice_list %}
+  {% if a[fname] %}
+    {% set _ = active_advices.append(label) %}
+  {% endif %}
+{% endfor %}
+{% if active_advices or a.advice_other %}
+<div style="margin-top:14px;border-top:1px dashed var(--border);padding-top:10px">
+  <span class="report-field-label" style="display:block;margin-bottom:6px;font-weight:600">Advice Given:</span>
+  <ul style="margin:0;padding-left:20px;font-size:0.85rem;color:var(--text)">
+    {% for adv in active_advices %}
+      <li>{{ adv }}</li>
+    {% endfor %}
+    {% if a.advice_other %}
+      <li>{{ a.advice_other }}</li>
+    {% endif %}
+  </ul>
+</div>
 {% endif %}

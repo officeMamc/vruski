@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% block title %}Bulk PDF Export{% endblock %}
+{% block page_title %}Bulk PDF Export{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('admin.dashboard') }}">Admin</a> › Bulk PDF Export{% endblock %}
+
+{% block content %}
+<form id="bulkExportForm" method="POST" action="{{ url_for('reports.bulk_export') }}">
+    
+    <!-- Controls Panel -->
+    <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
+                <span>📦</span> Bulk Report PDF Generation
+            </h3>
+            
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <!-- Search -->
+                <div style="position: relative; width: 260px;">
+                    <input type="text" id="patientSearch" class="form-control" placeholder="Search name or phone..." style="padding-left: 36px; height: 38px;">
+                    <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none;">🔍</span>
+                </div>
+                
+                <!-- Filters -->
+                <button type="button" id="btnSelectAll" class="btn btn-outline btn-sm">Select All</button>
+                <button type="button" id="btnSelectNone" class="btn btn-ghost btn-sm">Clear All</button>
+            </div>
+        </div>
+        
+        <div class="card-body" style="padding: 16px 20px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="badge badge-complete" id="selectedCountBadge" style="font-size: 0.85rem; padding: 4px 12px;">0 Selected</span>
+                <span style="font-size: 0.88rem; color: var(--text-muted);">out of <strong id="totalCountText">{{ patients|length }}</strong> patients</span>
+            </div>
+            
+            <div style="height: 16px; width: 1px; background: var(--border); display: inline-block;"></div>
+            
+            <!-- Quick Filter Checkbox -->
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer; color: var(--text-muted);">
+                <input type="checkbox" id="chkExcludeEmpty" style="width: 16px; height: 16px; accent-color: var(--primary);">
+                Exclude patients with 0 assessments
+            </label>
+        </div>
+        
+        <!-- Table -->
+        <div class="table-wrapper">
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th style="width: 50px; text-align: center; padding: 12px;">
+                            <input type="checkbox" id="headerCheckbox" style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary);" checked>
+                        </th>
+                        <th>Patient Name</th>
+                        <th>Phone</th>
+                        <th>Category</th>
+                        <th style="text-align: center;">Assessments Count</th>
+                        <th>Last Updated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in patients %}
+                    <tr class="patient-row" data-name="{{ (p.name or '')|lower }}" data-phone="{{ p.phone }}" data-assessments="{{ p.assessment_count }}">
+                        <td style="text-align: center; padding: 12px;">
+                            <input type="checkbox" name="patient_ids" value="{{ p.id }}" class="patient-checkbox" style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary);" checked>
+                        </td>
+                        <td class="font-bold">{{ p.name or '—' }}</td>
+                        <td>{{ p.phone }}</td>
+                        <td>
+                            <span class="badge" style="background: var(--bg); color: var(--text); font-weight: 600;">
+                                {{ p.category or 'Patient' }}
+                            </span>
+                        </td>
+                        <td style="text-align: center;">
+                            <span class="badge {% if p.assessment_count > 0 %}badge-complete{% else %}badge-draft{% endif %}">
+                                {{ p.assessment_count }}
+                            </span>
+                        </td>
+                        <td style="color: var(--text-muted); font-size: 0.8rem;">
+                            {{ p.updated_at.strftime('%d %b %Y %I:%M %p') }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted" style="padding: 40px;">
+                            No patients found in the registry.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Action Bar -->
+    <div class="form-action-bar">
+        <div class="autosave-status">
+            <span>ℹ️</span> <span>PDF reports will be bundled in a ZIP folder. Patient names will serve as the filenames.</span>
+        </div>
+        <button type="submit" id="btnSubmitExport" class="btn btn-accent btn-lg" style="box-shadow: 0 4px 12px rgba(200,137,42,0.3);">
+            🗂️ Download <span id="btnSelectedCount">0</span> Reports as ZIP
+        </button>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const table = document.getElementById('patientsTable');
+    const rows = table.querySelectorAll('.patient-row');
+    const searchInput = document.getElementById('patientSearch');
+    const headerCheckbox = document.getElementById('headerCheckbox');
+    const checkboxes = table.querySelectorAll('.patient-checkbox');
+    
+    const btnSelectAll = document.getElementById('btnSelectAll');
+    const btnSelectNone = document.getElementById('btnSelectNone');
+    const selectedCountBadge = document.getElementById('selectedCountBadge');
+    const btnSelectedCount = document.getElementById('btnSelectedCount');
+    const chkExcludeEmpty = document.getElementById('chkExcludeEmpty');
+    const form = document.getElementById('bulkExportForm');
+    
+    // Update count labels
+    function updateCounts() {
+        let checkedCount = 0;
+        let visibleCount = 0;
+        
+        checkboxes.forEach(cb => {
+            const row = cb.closest('tr');
+            if (row.style.display !== 'none') {
+                visibleCount++;
+                if (cb.checked) {
+                    checkedCount++;
+                }
+            }
+        });
+        
+        selectedCountBadge.textContent = `${checkedCount} Selected`;
+        btnSelectedCount.textContent = checkedCount;
+        
+        // Update header checkbox indeterminate/checked state
+        const checkedVisible = Array.from(checkboxes).filter(cb => cb.checked && cb.closest('tr').style.display !== 'none').length;
+        const visibleTotal = Array.from(rows).filter(r => r.style.display !== 'none').length;
+        
+        if (visibleTotal === 0) {
+            headerCheckbox.checked = false;
+            headerCheckbox.indeterminate = false;
+        } else if (checkedVisible === visibleTotal) {
+            headerCheckbox.checked = true;
+            headerCheckbox.indeterminate = false;
+        } else if (checkedVisible === 0) {
+            headerCheckbox.checked = false;
+            headerCheckbox.indeterminate = false;
+        } else {
+            headerCheckbox.checked = false;
+            headerCheckbox.indeterminate = true;
+        }
+    }
+    
+    // Search filter function
+    function filterPatients() {
+        const query = searchInput.value.toLowerCase().trim();
+        const excludeEmpty = chkExcludeEmpty.checked;
+        
+        rows.forEach(row => {
+            const name = row.getAttribute('data-name') || '';
+            const phone = row.getAttribute('data-phone') || '';
+            const assessments = parseInt(row.getAttribute('data-assessments') || '0', 10);
+            
+            const matchesSearch = name.includes(query) || phone.includes(query);
+            const matchesExclude = !excludeEmpty || assessments > 0;
+            
+            if (matchesSearch && matchesExclude) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        
+        updateCounts();
+    }
+    
+    // Event listeners for inputs
+    searchInput.addEventListener('input', filterPatients);
+    chkExcludeEmpty.addEventListener('change', filterPatients);
+    
+    // Header checkbox toggles all visible
+    headerCheckbox.addEventListener('change', function() {
+        const isChecked = headerCheckbox.checked;
+        checkboxes.forEach(cb => {
+            const row = cb.closest('tr');
+            if (row.style.display !== 'none') {
+                cb.checked = isChecked;
+            }
+        });
+        updateCounts();
+    });
+    
+    // Individual checkbox click
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', updateCounts);
+    });
+    
+    // Buttons Select All / None
+    btnSelectAll.addEventListener('click', function() {
+        checkboxes.forEach(cb => {
+            const row = cb.closest('tr');
+            if (row.style.display !== 'none') {
+                cb.checked = true;
+            }
+        });
+        updateCounts();
+    });
+    
+    btnSelectNone.addEventListener('click', function() {
+        checkboxes.forEach(cb => {
+            cb.checked = false;
+        });
+        updateCounts();
+    });
+    
+    // Handle form submit visual state
+    form.addEventListener('submit', function(e) {
+        const selected = Array.from(checkboxes).filter(cb => cb.checked);
+        if (selected.length === 0) {
+            e.preventDefault();
+            alert('Please select at least one patient to export.');
+        } else {
+            // Success alert style feedback can show up, download runs in background
+            const originalText = btnSubmitExport.innerHTML;
+            btnSubmitExport.disabled = true;
+            btnSubmitExport.innerHTML = '⚙️ Generating ZIP (please wait...)';
+            
+            // Re-enable button after 5 seconds since ZIP will trigger browser download
+            setTimeout(() => {
+                btnSubmitExport.disabled = false;
+                btnSubmitExport.innerHTML = originalText;
+            }, 5000);
+        }
+    });
+    
+    // Initial load count
+    updateCounts();
+});
+</script>
+{% endblock %}

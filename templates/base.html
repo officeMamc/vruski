@@ -42,6 +42,9 @@
 <a href="{{ url_for('admin.patients') }}" class="nav-link {% if request.endpoint == 'admin.patients' %}active{% endif %}">
 <span class="nav-icon"></span> All Patients
 </a>
+<a href="{{ url_for('reports.bulk_export') }}" class="nav-link {% if request.endpoint == 'reports.bulk_export' %}active{% endif %}">
+<span class="nav-icon"></span> Bulk Export PDFs
+</a>
 {% endif %}
 <div class="nav-section-label">Assessments</div>
 <a href="{{ url_for('assessments.dashboard') }}" class="nav-link {% if request.endpoint == 'assessments.dashboard' %}active{% endif %}">

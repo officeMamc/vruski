@@ -21,7 +21,9 @@
 <button class="btn btn-primary btn-sm">Filter</button>
 {% if q or category %}<a href="{{ url_for('admin.patients') }}" class="btn btn-ghost btn-sm">Clear</a>{% endif %}
 </form>
-<a href="{{ url_for('reports.export_patients') }}" class="btn btn-accent btn-sm">📁 Export Excel</a>
+<a href="{{ url_for('reports.export_patients') }}" class="btn btn-accent btn-sm">📁 Export Patients List</a>
+<a href="{{ url_for('reports.export_all_data') }}" class="btn btn-accent btn-sm">📊 Export Consolidated Excel</a>
+<a href="{{ url_for('reports.bulk_export') }}" class="btn btn-outline btn-sm">🗂️ Bulk Export PDFs</a>
 </div>
 </div>
 <div class="table-wrapper">
